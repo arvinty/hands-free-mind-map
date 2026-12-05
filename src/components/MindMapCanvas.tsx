@@ -237,7 +237,7 @@ export function MindMapCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const overviewRect = DESTINATION_BY_ID['overview'].rect!;
+  const overviewRect = DESTINATION_BY_ID['title'].rect!;
   const navRect = DESTINATION_BY_ID['navigation'].rect!;
   const whyRect = DESTINATION_BY_ID['why-now'].rect!;
   const howRect = DESTINATION_BY_ID['how-it-works'].rect!;
@@ -347,23 +347,23 @@ export function MindMapCanvas({
           })}
         </svg>
 
-        {/* 1. Overview (Centre) */}
+        {/* 1. Overview / Title (Centre) */}
         <section
           role="button"
           tabIndex={0}
-          aria-label="Overview: Hands-Free Mind Map"
-          className={`map-card map-card--overview ${activeDestination === 'overview' && !activeCurveballId ? 'map-card--active' : ''}`}
+          aria-label="Hands-Free Mind Map"
+          className={`map-card map-card--overview ${(activeDestination === 'title' || activeDestination === 'overview') && !activeCurveballId ? 'map-card--active' : ''}`}
           style={{
             left: overviewRect.x,
             top: overviewRect.y,
             width: overviewRect.width,
             height: overviewRect.height,
           }}
-          onClick={() => onNavigate('overview', 'click')}
+          onClick={() => onNavigate('title', 'click')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              onNavigate('overview', 'keyboard');
+              onNavigate('title', 'keyboard');
             }
           }}
         >

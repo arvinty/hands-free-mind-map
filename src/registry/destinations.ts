@@ -1,4 +1,5 @@
 export type MapDestinationId =
+  | 'title'
   | 'overview'
   | 'navigation'
   | 'why-now'
@@ -43,11 +44,27 @@ export const GALLERY_FOV = 42;
 
 export const DESTINATIONS: readonly DestinationDefinition[] = [
   {
+    id: 'title',
+    kind: 'map',
+    canonicalCue: 'Hands-Free Mind Map',
+    visibleHeading: 'Hands-Free Mind Map',
+    aliases: ['Center', 'Title', 'Start', 'Home'],
+    shortcutKey: '0',
+    rect: { x: 379, y: 353, width: 344, height: 220 },
+    accentColor: '#1E3A32',
+  },
+  {
     id: 'overview',
     kind: 'map',
     canonicalCue: 'Overview',
     visibleHeading: 'Hands-Free Mind Map',
-    aliases: ['Hands-Free Mind Map', 'Full Map', 'Start', 'Home'],
+    aliases: [
+      "That's the end of the presentation, thank you!",
+      "That's the end of the presentation",
+      'End of presentation',
+      'Full Map',
+      'Zoom out',
+    ],
     shortcutKey: '1',
     rect: { x: 379, y: 353, width: 344, height: 220 },
     accentColor: '#1E3A32',

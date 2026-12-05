@@ -95,8 +95,8 @@ interface CurveballApiResponse {
 export function useNavigationController() {
   const [activeDestination, setActiveDestination] = useState<
     MapDestinationId | GalleryDestinationId
-  >('overview');
-  const [lastMapSection, setLastMapSection] = useState<MapDestinationId>('overview');
+  >('title');
+  const [lastMapSection, setLastMapSection] = useState<MapDestinationId>('title');
   const [activeRoute, setActiveRoute] = useState<RouteId | null>(null);
   const [routePulseKey, setRoutePulseKey] = useState(0);
   const [lastVoiceCommand, setLastVoiceCommand] = useState<VoiceCommandRecord | null>(null);
@@ -107,9 +107,9 @@ export function useNavigationController() {
   const [activeCurveballId, setActiveCurveballId] = useState<string | null>(null);
   const branchCountRef = useRef(0);
 
-  const activeDestinationRef = useRef<MapDestinationId | GalleryDestinationId>('overview');
+  const activeDestinationRef = useRef<MapDestinationId | GalleryDestinationId>('title');
   const activeCurveballIdRef = useRef<string | null>(null);
-  const lastMapSectionRef = useRef<MapDestinationId>('overview');
+  const lastMapSectionRef = useRef<MapDestinationId>('title');
   const traceIdRef = useRef(1);
 
   const appendTrace = useCallback(

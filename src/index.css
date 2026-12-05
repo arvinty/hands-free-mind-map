@@ -1306,9 +1306,9 @@ button:focus-visible,
 .cb-branch-title {
   margin: 0 0 7px 0;
   font-family: var(--font-serif);
-  font-size: 18.5px;
+  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.22;
   color: #251d14;
 }
 

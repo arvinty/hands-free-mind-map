@@ -141,11 +141,20 @@ export function PresentationHud({
                 (d.id !== 'back-to-map' || activeView === 'gallery'),
             );
             const rest = visible.filter(
-              (d) => d.id !== 'curveball' && d.id !== 'what-this-achieves',
+              (d) =>
+                d.id !== 'curveball' &&
+                d.id !== 'what-this-achieves' &&
+                d.id !== 'overview',
             );
             const curveball = visible.find((d) => d.id === 'curveball');
             const achieve = visible.find((d) => d.id === 'what-this-achieves');
-            return [...rest, ...(curveball ? [curveball] : []), ...(achieve ? [achieve] : [])];
+            const overview = visible.find((d) => d.id === 'overview');
+            return [
+              ...rest,
+              ...(curveball ? [curveball] : []),
+              ...(achieve ? [achieve] : []),
+              ...(overview ? [overview] : []),
+            ];
           })().map(
             (dest) => {
               const isActive = dest.id === activeDestination;

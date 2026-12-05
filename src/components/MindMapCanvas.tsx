@@ -848,7 +848,7 @@ export function MindMapCanvas({
           </div>
           <h2 className="map-card__title">Curveball</h2>
           <p className="map-card__body">
-            When a judge asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
+            When a client asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
             sub-agent—with full project data and live web search—to branch a new visual answer.
           </p>
 

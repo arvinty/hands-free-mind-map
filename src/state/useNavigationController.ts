@@ -63,13 +63,12 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
 function computeCurveballBranchRect(index: number) {
   const width = 334;
   const height = 258;
-  // Fan out below the Curveball card (x: 544, y: 694, w: 292, h: 214)
-  // into the open lower canvas so branches never overlap existing cards.
+  // Spawn directly below Curveball (x: 544, y: 676, w: 292, h: 144) and extend rightward
+  // (never to the left) so branches stay clean and unobstructed.
   const presets = [
-    { x: 523, y: 970 },
-    { x: 895, y: 970 },
-    { x: 151, y: 970 },
-    { x: 1267, y: 970 },
+    { x: 523, y: 880 },
+    { x: 895, y: 880 },
+    { x: 1267, y: 880 },
   ];
   if (index < presets.length) {
     return { ...presets[index], width, height };
@@ -77,7 +76,7 @@ function computeCurveballBranchRect(index: number) {
   const extra = index - presets.length;
   return {
     x: 1267 + (extra + 1) * 372,
-    y: 970,
+    y: 880,
     width,
     height,
   };
@@ -111,6 +110,8 @@ export function useNavigationController() {
   const [curveballBranches, setCurveballBranches] = useState<CurveballBranch[]>([]);
   const [activeCurveballId, setActiveCurveballId] = useState<string | null>(null);
   const branchCountRef = useRef(0);
+  const lastCurveballSpawnAtRef = useRef(0);
+  const curveballInFlightRef = useRef(false);
 
   const activeDestinationRef = useRef<MapDestinationId | GalleryDestinationId>('title');
   const activeCurveballIdRef = useRef<string | null>(null);
@@ -159,6 +160,25 @@ export function useNavigationController() {
     async (question: string, source: NavigationSource): Promise<CurveballBranch | null> => {
       const cleanQuestion = question.trim();
       if (!cleanQuestion) return null;
+
+      // Deduplicate rapid back-to-back voice triggers (e.g., brief breath mid-question)
+      const now = Date.now();
+      if (
+        source === 'voice' &&
+        (curveballInFlightRef.current || now - lastCurveballSpawnAtRef.current < 8000)
+      ) {
+        appendTrace({
+          source,
+          requested: 'answer_curveball',
+          resolved: activeCurveballIdRef.current,
+          status: 'duplicate-skipped',
+          note: 'Skipped duplicate Curveball trigger while previous answer is active',
+        });
+        return null;
+      }
+
+      lastCurveballSpawnAtRef.current = now;
+      curveballInFlightRef.current = true;
 
       const idx = branchCountRef.current++;
       const id = `curveball-${idx + 1}`;
@@ -240,6 +260,7 @@ export function useNavigationController() {
         setCurveballBranches((prev) =>
           prev.map((b) => (b.id === id ? readyBranch : b)),
         );
+        curveballInFlightRef.current = false;
         return readyBranch;
       }
 
@@ -271,6 +292,7 @@ export function useNavigationController() {
         setCurveballBranches((prev) =>
           prev.map((b) => (b.id === id ? readyBranch : b)),
         );
+        curveballInFlightRef.current = false;
         return readyBranch;
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Sub-agent request failed';
@@ -285,6 +307,8 @@ export function useNavigationController() {
           prev.map((b) => (b.id === id ? errorBranch : b)),
         );
         return errorBranch;
+      } finally {
+        curveballInFlightRef.current = false;
       }
     },
     [appendTrace],

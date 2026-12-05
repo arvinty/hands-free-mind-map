@@ -779,7 +779,7 @@ export function MindMapCanvas({
           }}
         >
           <AchieveArtAccent />
-          <span className="map-card__eyebrow">05 · The Takeaway</span>
+          <span className="map-card__eyebrow">05 · Presentations Revolutionised</span>
           <h2 className="map-card__title">What does this achieve?</h2>
           <p className="map-card__body">
             Presentations that move at the speed of conversation—hands-free navigation, interactive

@@ -44,10 +44,7 @@ export function App() {
         return dispatchRef.current(destination, 'voice', spokenCue);
       },
       onCurveballToolCall: (question) => {
-        // Only spawn dynamic Curveball branches when currently on the Curveball section
-        if (activeDestinationRef.current !== 'curveball') {
-          return false;
-        }
+        // Allow spawning dynamic Curveball branches smoothly from any section
         void spawnCurveballRef.current(question, 'voice');
         return true;
       },
@@ -57,6 +54,27 @@ export function App() {
     return () => {
       client.stop();
       liveClientRef.current = null;
+    };
+  }, []);
+
+  // Optional URL demo trigger (?curveball=...) for instant live rehearsal
+  const didRunUrlDemoRef = useRef(false);
+  useEffect(() => {
+    if (didRunUrlDemoRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const demoQ = params.get('curveball');
+    if (!demoQ) return;
+    didRunUrlDemoRef.current = true;
+    setHasStarted(true);
+    const t1 = window.setTimeout(() => {
+      dispatchRef.current('curveball', 'voice', 'Curveball');
+    }, 550);
+    const t2 = window.setTimeout(() => {
+      void spawnCurveballRef.current(demoQ, 'voice');
+    }, 1500);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
     };
   }, []);
 
@@ -161,6 +179,9 @@ export function App() {
         curveballBranches={nav.curveballBranches}
         activeCurveballId={nav.activeCurveballId}
         onNavigate={handleNavigate}
+        onSpawnCurveball={(q, source) => {
+          void nav.spawnCurveball(q, source);
+        }}
         onFocusCurveball={nav.focusCurveballBranch}
       />
 
@@ -177,6 +198,7 @@ export function App() {
         micLevel={micLevel}
         activeDestination={nav.activeDestination}
         activeView={nav.activeView}
+        lastVoiceCommand={nav.lastVoiceCommand}
         traceOpen={traceOpen}
         trace={nav.trace}
         onStartPresentation={handleStartPresentation}

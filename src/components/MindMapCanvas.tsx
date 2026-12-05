@@ -32,6 +32,7 @@ interface MindMapCanvasProps {
   curveballBranches: CurveballBranch[];
   activeCurveballId: string | null;
   onNavigate: (destination: DestinationId, source: NavigationSource) => void;
+  onSpawnCurveball: (question: string, source: NavigationSource) => void;
   onFocusCurveball: (branchId: string, source: NavigationSource) => void;
 }
 
@@ -246,6 +247,7 @@ export function MindMapCanvas({
   curveballBranches,
   activeCurveballId,
   onNavigate,
+  onSpawnCurveball,
   onFocusCurveball,
 }: MindMapCanvasProps) {
   const reducedMotion = useReducedMotion();
@@ -313,7 +315,7 @@ export function MindMapCanvas({
 
       const cur = currentPoseRef.current;
       const tgt = targetPoseRef.current;
-      const lambda = 7.2;
+      const lambda = 8.6;
       const alpha = 1 - Math.exp(-lambda * dt);
 
       cur.x += (tgt.x - cur.x) * alpha;
@@ -744,7 +746,9 @@ export function MindMapCanvas({
                 {lastVoiceCommand ? 'Live Voice Result' : 'Example'}
               </span>
               <span style={{ fontSize: '9px', color: 'var(--ink-muted)' }}>
-                {lastVoiceCommand ? 'Gemini 4 Live tool call' : 'Before first voice cue'}
+                {lastVoiceCommand
+                  ? 'gemini-4-live · 16 kHz PCM · silent'
+                  : 'gemini-4-live · 16 kHz PCM audio'}
               </span>
             </div>
             <div className="tool-example-row">
@@ -839,23 +843,38 @@ export function MindMapCanvas({
         >
           <CurveballArtAccent />
           <div className="curveball-header-row">
-            <span className="map-card__eyebrow">Live Sub-Agents</span>
-            <span className="curveball-model-pill">gemini-4-hydrogen · LOW</span>
+            <span className="map-card__eyebrow">Two-Model Split</span>
+            <span className="curveball-model-pill">live → hydrogen · LOW + Search</span>
           </div>
           <h2 className="map-card__title">Curveball</h2>
           <p className="map-card__body">
-            When a judge asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
-            sub-agent—with full project data and live web search—to branch a new visual answer.
+            Gemini 4 Live streams 16 kHz audio silently; on unexpected questions it delegates to
+            Gemini 4 Hydrogen (thinkingLevel: LOW) + Google Search to branch a cited visual card.
           </p>
 
           <div className="curveball-voice-cue">
-            <span className="curveball-voice-cue__label">
-              {curveballBranches.length > 0
-                ? `${curveballBranches.length} live ${curveballBranches.length === 1 ? 'branch' : 'branches'} spawned`
-                : 'Voice trigger'}
-            </span>
+            <div className="curveball-voice-cue__top">
+              <span className="curveball-voice-cue__label">
+                {curveballBranches.length > 0
+                  ? `${curveballBranches.length} live ${curveballBranches.length === 1 ? 'branch' : 'branches'} spawned`
+                  : 'Demo Curveball'}
+              </span>
+              <button
+                type="button"
+                className="curveball-demo-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSpawnCurveball(
+                    'What was a hard part you got working and how did you check it?',
+                    'click',
+                  );
+                }}
+              >
+                Run Demo
+              </button>
+            </div>
             <span className="curveball-voice-cue__phrase">
-              “Gemini, looks like we just got a question we did not expect, …”
+              “What was a hard part you got working and how did you check it?”
             </span>
           </div>
         </section>

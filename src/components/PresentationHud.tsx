@@ -1,10 +1,15 @@
+import { useEffect, useState } from 'react';
 import {
   DESTINATIONS,
   type DestinationId,
   type GalleryDestinationId,
   type MapDestinationId,
 } from '../registry/destinations';
-import type { NavigationSource, NavigationTraceEntry } from '../state/useNavigationController';
+import type {
+  NavigationSource,
+  NavigationTraceEntry,
+  VoiceCommandRecord,
+} from '../state/useNavigationController';
 import type { VoiceConnectionState } from '../voice/geminiLiveClient';
 
 interface PresentationHudProps {
@@ -14,6 +19,7 @@ interface PresentationHudProps {
   micLevel: number;
   activeDestination: MapDestinationId | GalleryDestinationId;
   activeView: 'map' | 'gallery';
+  lastVoiceCommand: VoiceCommandRecord | null;
   traceOpen: boolean;
   trace: NavigationTraceEntry[];
   onStartPresentation: () => void;
@@ -30,6 +36,7 @@ export function PresentationHud({
   micLevel,
   activeDestination,
   activeView,
+  lastVoiceCommand,
   traceOpen,
   trace,
   onStartPresentation,
@@ -38,6 +45,14 @@ export function PresentationHud({
   onNavigate,
   onToggleTrace,
 }: PresentationHudProps) {
+  const [toastVisible, setToastVisible] = useState(false);
+
+  useEffect(() => {
+    if (!lastVoiceCommand) return;
+    setToastVisible(true);
+    const timer = window.setTimeout(() => setToastVisible(false), 3400);
+    return () => window.clearTimeout(timer);
+  }, [lastVoiceCommand]);
   const dotClass =
     voiceStatus === 'listening'
       ? 'mic-dot mic-dot--listening'
@@ -64,8 +79,8 @@ export function PresentationHud({
         <div className="start-overlay">
           <div className="start-bar">
             <div className="start-bar__text">
-              <strong>Hands-Free Mind Map</strong> · Click once to enable microphone, fullscreen,
-              and Gemini 4 Live voice navigation.
+              <strong>On Cue</strong> · Click once to enable microphone, fullscreen, and Gemini 4
+              Live voice navigation.
             </div>
             <button type="button" className="btn-primary" onClick={onStartPresentation}>
               Start Presentation
@@ -74,6 +89,28 @@ export function PresentationHud({
               Rehearse without mic
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Subtle live indicator whenever Gemini 4 Live fires a tool call */}
+      {toastVisible && lastVoiceCommand && (
+        <div
+          key={lastVoiceCommand.timestamp}
+          className="live-tool-toast"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="live-tool-toast__dot" aria-hidden="true" />
+          <span className="live-tool-toast__label">
+            {lastVoiceCommand.toolName === 'answer_curveball'
+              ? 'Gemini 4 Live → Hydrogen · LOW + Search'
+              : 'Gemini 4 Live · 16 kHz PCM'}
+          </span>
+          <code className="live-tool-toast__call">
+            {lastVoiceCommand.toolName === 'answer_curveball'
+              ? `answer_curveball("${lastVoiceCommand.spokenCue.slice(0, 38)}${lastVoiceCommand.spokenCue.length > 38 ? '…' : ''}")`
+              : `navigate_to("${lastVoiceCommand.destination}")`}
+          </code>
         </div>
       )}
 
@@ -97,9 +134,19 @@ export function PresentationHud({
       {/* On-screen controls derived from the single destination registry */}
       <div className="hud-bottom-right">
         <nav className="hud-nav-bar" aria-label="Presentation destinations">
-          {DESTINATIONS.filter(
-            (d) => d.id !== 'curveball' && (d.id !== 'back-to-map' || activeView === 'gallery'),
-          ).map(
+          {(() => {
+            const visible = DESTINATIONS.filter(
+              (d) =>
+                d.id !== 'scroll-assets' &&
+                (d.id !== 'back-to-map' || activeView === 'gallery'),
+            );
+            const rest = visible.filter(
+              (d) => d.id !== 'curveball' && d.id !== 'what-this-achieves',
+            );
+            const curveball = visible.find((d) => d.id === 'curveball');
+            const achieve = visible.find((d) => d.id === 'what-this-achieves');
+            return [...rest, ...(curveball ? [curveball] : []), ...(achieve ? [achieve] : [])];
+          })().map(
             (dest) => {
               const isActive = dest.id === activeDestination;
               return (
@@ -110,7 +157,7 @@ export function PresentationHud({
                   onClick={() => onNavigate(dest.id, 'click')}
                   title={`Say "${dest.canonicalCue}"${dest.shortcutKey ? ` (Key ${dest.shortcutKey})` : ''}`}
                 >
-                  {dest.id === 'scroll-assets' ? 'Scroll Assets' : dest.canonicalCue}
+                  {dest.canonicalCue}
                 </button>
               );
             },

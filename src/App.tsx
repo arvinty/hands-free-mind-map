@@ -155,6 +155,7 @@ export function App() {
         visible={nav.activeView === 'map'}
         activeDestination={nav.currentMapDestination}
         activeRoute={nav.activeRoute}
+        revealedRoutes={nav.revealedRoutes}
         routePulseKey={nav.routePulseKey}
         lastVoiceCommand={nav.lastVoiceCommand}
         curveballBranches={nav.curveballBranches}

@@ -25,6 +25,7 @@ interface MindMapCanvasProps {
   visible: boolean;
   activeDestination: MapDestinationId;
   activeRoute: RouteId | null;
+  revealedRoutes: RouteId[];
   routePulseKey: number;
   lastVoiceCommand: VoiceCommandRecord | null;
   curveballBranches: CurveballBranch[];
@@ -220,6 +221,7 @@ export function MindMapCanvas({
   visible,
   activeDestination,
   activeRoute,
+  revealedRoutes,
   routePulseKey,
   lastVoiceCommand,
   curveballBranches,
@@ -394,26 +396,30 @@ export function MindMapCanvas({
           </defs>
 
           {(Object.keys(CONNECTOR_SPECS) as RouteId[]).map((routeId) => {
+            if (!revealedRoutes.includes(routeId)) return null;
             const spec = CONNECTOR_SPECS[routeId];
             const isActive = activeRoute === routeId;
             const gradStroke = `url(#grad-${routeId})`;
             return (
               <g key={routeId}>
-                {/* Companion spiraling tendrils fading gently into each box edge */}
+                {/* Companion strands draw smoothly out when this route is first navigated to */}
                 {spec.spirals.map((sp, i) => (
                   <path
                     key={i}
                     d={sp.d}
-                    className="connector-base"
+                    pathLength={100}
+                    className="connector-base connector-draw"
+                    style={{ animationDelay: `${(i + 1) * 70}ms` }}
                     stroke={gradStroke}
                     strokeWidth={isActive ? sp.width + 0.5 : sp.width}
                     strokeOpacity={isActive ? Math.min(0.95, sp.opacity + 0.22) : sp.opacity}
                   />
                 ))}
-                {/* Strong primary connection strand fading smoothly into the box outlines */}
+                {/* Primary connection strand draws smoothly out on navigation */}
                 <path
                   d={spec.d}
-                  className="connector-base"
+                  pathLength={100}
+                  className="connector-base connector-draw"
                   stroke={gradStroke}
                   strokeWidth={isActive ? spec.activeWidth : spec.baseWidth}
                   strokeOpacity={isActive ? 1 : 0.84}
@@ -428,13 +434,15 @@ export function MindMapCanvas({
                     strokeWidth={spec.activeWidth + 1.2}
                   />
                 )}
-                {/* Filled & hollow orbital beads along the spiral strands */}
+                {/* Filled & hollow orbital beads fade in as the connector draws */}
                 {spec.beads.map((bead, idx) => (
                   <circle
                     key={idx}
                     cx={bead.cx}
                     cy={bead.cy}
                     r={isActive ? bead.r + 0.45 : bead.r}
+                    className="connector-bead"
+                    style={{ animationDelay: `${260 + idx * 90}ms` }}
                     fill={bead.hollow ? '#F6F1E7' : spec.color}
                     fillOpacity={bead.hollow ? 1 : isActive ? 0.94 : 0.76}
                     stroke={spec.color}

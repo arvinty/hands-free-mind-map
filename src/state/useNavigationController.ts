@@ -98,6 +98,7 @@ export function useNavigationController() {
   >('title');
   const [lastMapSection, setLastMapSection] = useState<MapDestinationId>('title');
   const [activeRoute, setActiveRoute] = useState<RouteId | null>(null);
+  const [revealedRoutes, setRevealedRoutes] = useState<RouteId[]>([]);
   const [routePulseKey, setRoutePulseKey] = useState(0);
   const [lastVoiceCommand, setLastVoiceCommand] = useState<VoiceCommandRecord | null>(null);
   const [trace, setTrace] = useState<NavigationTraceEntry[]>([]);
@@ -134,6 +135,9 @@ export function useNavigationController() {
       setLastMapSection('curveball');
       setActiveCurveballId(branchId);
       setActiveRoute('overview->curveball');
+      setRevealedRoutes((prev) =>
+        prev.includes('overview->curveball') ? prev : [...prev, 'overview->curveball'],
+      );
       setRoutePulseKey((k) => k + 1);
 
       appendTrace({
@@ -178,6 +182,9 @@ export function useNavigationController() {
       setLastMapSection('curveball');
       setActiveCurveballId(id);
       setActiveRoute('overview->curveball');
+      setRevealedRoutes((prev) =>
+        prev.includes('overview->curveball') ? prev : [...prev, 'overview->curveball'],
+      );
       setRoutePulseKey((k) => k + 1);
 
       appendTrace({
@@ -283,6 +290,7 @@ export function useNavigationController() {
         const route = resolveRouteForMapDestination(resolved);
         setActiveRoute(route);
         if (route) {
+          setRevealedRoutes((prev) => (prev.includes(route) ? prev : [...prev, route]));
           setRoutePulseKey((k) => k + 1);
         }
       } else {
@@ -336,6 +344,7 @@ export function useNavigationController() {
       currentGalleryDestination,
       lastMapSection,
       activeRoute,
+      revealedRoutes,
       routePulseKey,
       lastVoiceCommand,
       curveballBranches,
@@ -352,6 +361,7 @@ export function useNavigationController() {
       currentGalleryDestination,
       lastMapSection,
       activeRoute,
+      revealedRoutes,
       routePulseKey,
       lastVoiceCommand,
       curveballBranches,

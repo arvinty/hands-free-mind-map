@@ -153,38 +153,38 @@ const CONNECTOR_SPECS: Record<
     baseWidth: 3.0,
     activeWidth: 4.2,
   },
-  // Centre (518..862, 386..606) -> Curveball (74..352, 416..630)
-  // Smooth horizontal-to-horizontal gentle wave ribbon
-  'overview->curveball': {
-    d: 'M 518 524 C 458 524, 412 520, 352 520',
+  // As a Game Asset Designer (1036..1300, 404..634) -> Curveball (544..836, 694..908)
+  // Smooth sweeping vertical-to-horizontal ribbon
+  'how-it-works->curveball': {
+    d: 'M 1124 634 C 1124 764, 960 801, 836 801',
     spirals: [
-      { d: 'M 518 511 C 458 511, 412 507, 352 507', width: 1.45, opacity: 0.56 },
-      { d: 'M 518 537 C 458 537, 412 533, 352 533', width: 1.2, opacity: 0.46 },
+      { d: 'M 1138 634 C 1138 776, 968 814, 836 814', width: 1.45, opacity: 0.56 },
+      { d: 'M 1110 634 C 1110 752, 952 788, 836 788', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 435, cy: 522, r: 4.3, hollow: true },
-      { cx: 458, cy: 510, r: 2.8, hollow: false },
-      { cx: 412, cy: 534, r: 2.8, hollow: false },
+      { cx: 1026, cy: 766, r: 4.3, hollow: true },
+      { cx: 1054, cy: 746, r: 2.8, hollow: false },
+      { cx: 994, cy: 782, r: 2.8, hollow: false },
     ],
-    gradCoords: [518, 524, 352, 520],
+    gradCoords: [1124, 634, 836, 801],
     color: '#9E622B',
-    baseWidth: 3.2,
-    activeWidth: 4.6,
+    baseWidth: 3.3,
+    activeWidth: 4.7,
   },
-  // Curveball (74..352, 416..630) -> What does this achieve? (534..846, 694..916)
-  // Smooth sweeping vertical-to-horizontal ribbon connecting Curveball to What does this achieve?
+  // Curveball (544..836, 694..908) -> What does this achieve? (74..386, 416..638)
+  // Smooth sweeping horizontal-to-vertical ribbon through the open lower-left canvas
   'curveball->what-this-achieves': {
-    d: 'M 276 630 C 276 760, 404 802, 534 802',
+    d: 'M 544 801 C 370 801, 230 754, 230 638',
     spirals: [
-      { d: 'M 290 630 C 290 746, 410 788, 534 788', width: 1.45, opacity: 0.56 },
-      { d: 'M 262 630 C 262 774, 398 816, 534 816', width: 1.2, opacity: 0.46 },
+      { d: 'M 544 814 C 362 814, 217 762, 217 638', width: 1.45, opacity: 0.56 },
+      { d: 'M 544 788 C 378 788, 243 746, 243 638', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 368, cy: 766, r: 4.4, hollow: true },
-      { cx: 334, cy: 734, r: 2.9, hollow: false },
-      { cx: 416, cy: 794, r: 2.9, hollow: false },
+      { cx: 321, cy: 763, r: 4.3, hollow: true },
+      { cx: 354, cy: 781, r: 2.8, hollow: false },
+      { cx: 288, cy: 740, r: 2.8, hollow: false },
     ],
-    gradCoords: [276, 630, 534, 802],
+    gradCoords: [544, 801, 230, 638],
     color: '#2B5B4E',
     baseWidth: 3.3,
     activeWidth: 4.7,

@@ -16,8 +16,8 @@ export type RouteId =
   | 'overview->navigation'
   | 'overview->why-now'
   | 'why-now->how-it-works'
-  | 'curveball->what-this-achieves'
-  | 'overview->curveball';
+  | 'how-it-works->curveball'
+  | 'curveball->what-this-achieves';
 
 export interface VoiceCommandRecord {
   spokenCue: string;
@@ -51,7 +51,7 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
     case 'how-it-works':
       return 'why-now->how-it-works';
     case 'curveball':
-      return 'overview->curveball';
+      return 'how-it-works->curveball';
     case 'what-this-achieves':
       return 'curveball->what-this-achieves';
     case 'overview':
@@ -63,21 +63,21 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
 function computeCurveballBranchRect(index: number) {
   const width = 334;
   const height = 258;
-  // Radially fan out from the Curveball card (x: 74, y: 416, w: 278, h: 214)
-  // into the open infinite canvas so branches never overlap existing cards.
+  // Fan out below the Curveball card (x: 544, y: 694, w: 292, h: 214)
+  // into the open lower canvas so branches never overlap existing cards.
   const presets = [
-    { x: -332, y: 394 },
-    { x: 46, y: 716 },
-    { x: -332, y: 716 },
-    { x: 424, y: 716 },
+    { x: 523, y: 970 },
+    { x: 895, y: 970 },
+    { x: 151, y: 970 },
+    { x: 1267, y: 970 },
   ];
   if (index < presets.length) {
     return { ...presets[index], width, height };
   }
   const extra = index - presets.length;
   return {
-    x: 424 + (extra + 1) * 372,
-    y: 716,
+    x: 1267 + (extra + 1) * 372,
+    y: 970,
     width,
     height,
   };
@@ -138,9 +138,9 @@ export function useNavigationController() {
       setActiveDestination('curveball');
       setLastMapSection('curveball');
       setActiveCurveballId(branchId);
-      setActiveRoute('overview->curveball');
+      setActiveRoute('how-it-works->curveball');
       setRevealedRoutes((prev) =>
-        prev.includes('overview->curveball') ? prev : [...prev, 'overview->curveball'],
+        prev.includes('how-it-works->curveball') ? prev : [...prev, 'how-it-works->curveball'],
       );
       setRoutePulseKey((k) => k + 1);
 
@@ -185,9 +185,9 @@ export function useNavigationController() {
       setActiveDestination('curveball');
       setLastMapSection('curveball');
       setActiveCurveballId(id);
-      setActiveRoute('overview->curveball');
+      setActiveRoute('how-it-works->curveball');
       setRevealedRoutes((prev) =>
-        prev.includes('overview->curveball') ? prev : [...prev, 'overview->curveball'],
+        prev.includes('how-it-works->curveball') ? prev : [...prev, 'how-it-works->curveball'],
       );
       setRoutePulseKey((k) => k + 1);
 

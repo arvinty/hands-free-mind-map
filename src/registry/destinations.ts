@@ -61,6 +61,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'An Outdated Presentation Style',
     visibleHeading: 'An Outdated Presentation Style',
     aliases: [
+      'presentation-ception',
       'So the problem we have is that we use an outdated presentation style',
       'An outdated presentation style',
       'Outdated Presentation Style',
@@ -78,7 +79,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     kind: 'map',
     canonicalCue: 'Why Now?',
     visibleHeading: 'Why Now?',
-    aliases: ['So why do this now?', 'Why do this now?', 'Why Now', 'Gemini 4 Live'],
+    aliases: ['breaking the flow', 'So why do this now?', 'Why do this now?', 'Why Now', 'Gemini 4 Live'],
     shortcutKey: '3',
     rect: { x: 742, y: 58, width: 360, height: 244 },
     accentColor: '#69577E',
@@ -122,6 +123,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: "New Assets I've Made",
     visibleHeading: "New Assets I've Made",
     aliases: [
+      'display your new assets in action',
       "Let's take a look New Assets I've Made",
       "Let's take a look at New Assets I've Made",
       'My New Assets',
@@ -191,6 +193,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Back to the map',
     visibleHeading: 'Back to the map',
     aliases: [
+      'all hands-free',
       'Now back to the mindmap',
       'Back to the mindmap',
       'Back to the mind map',
@@ -207,6 +210,8 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'What does this achieve?',
     visibleHeading: 'What does this achieve?',
     aliases: [
+      'brand-new visual branch right on the map',
+      'right on the map',
       'So what does this achieve?',
       'What this achieve?',
       'What this achieves',
@@ -224,6 +229,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Overview',
     visibleHeading: 'On Cue',
     aliases: [
+      'clearly visible',
       "That's the end of the presentation, thank you!",
       "That's the end of the presentation",
       'End of presentation',

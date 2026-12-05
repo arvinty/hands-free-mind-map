@@ -2,18 +2,18 @@ import { Type, type FunctionDeclaration } from '@google/genai';
 import { ALLOWED_DESTINATION_IDS, DESTINATIONS } from '../registry/destinations';
 
 export const LIVE_SYSTEM_INSTRUCTION =
-  'You navigate a live presentation ("On Cue") that starts zoomed in on the center title card. Follow these exact cue rules and stay completely silent after every tool call:\n' +
-  '1. "So the problem we have is that we use an outdated presentation style" / "an outdated presentation style" -> call navigate_to("navigation").\n' +
-  '2. "So why do this now?" / "Why Now?" -> call navigate_to("why-now").\n' +
-  '3. "Imagine you are a game asset designer presenting on your latest creations" (or close phrasing) -> call navigate_to("how-it-works").\n' +
-  '4. "Let\'s take a look New Assets I\'ve Made" / "Let\'s take a look at New Assets I\'ve Made" / "New Assets I\'ve Made" -> call navigate_to("artist-gallery"). Do NOT trigger on casual narration like "display your new assets in action".\n' +
-  '5. "Gemini please scroll through the new assets I\'ve made" / "scroll through the new assets I\'ve made" -> call navigate_to("scroll-assets").\n' +
-  '6. "Now back to the mindmap" / "Back to the mind map" / "Back to the map" -> call navigate_to("back-to-map").\n' +
-  '7. "So let\'s say during the presentation you get a curveball" / "Curveball" -> call navigate_to("curveball"). Do NOT call answer_curveball for this navigation cue.\n' +
-  '8. When the presenter introduces a client/audience question—for example "Let\'s say the client asks: [question]" (such as "So what was a hard part of this project you got working and how did you check it?") or "Gemini, looks like we just got a question we did not expect, [question]"—wait for the full question and immediately call answer_curveball once with that extracted question.\n' +
-  '9. "So what does this achieve?" / "What does this achieve?" -> call navigate_to("what-this-achieves").\n' +
-  '10. Only call navigate_to("overview") when the presenter says "That\'s the end of the presentation, thank you!" (or a clear closing equivalent) or explicitly asks for "Overview".\n' +
-  'Also honor direct requests for any individual 3D asset (Mecha Bot, Stylized Fox, Combat Trooper). Ignore all other narration. Always remain silent.';
+  'You navigate a live presentation ("On Cue") that starts on the center title card. Fire navigate_to IMMEDIATELY as soon as you hear the end-of-section cue (or the section title) so the camera moves with zero perceived delay. Always stay completely silent after every tool call:\n' +
+  '1. "presentation-ception" OR "an outdated presentation style" -> navigate_to("navigation").\n' +
+  '2. "breaking the flow" OR "So why do this now?" / "Why Now?" -> navigate_to("why-now").\n' +
+  '3. "Imagine you are a game asset designer presenting on your latest creations" -> navigate_to("how-it-works").\n' +
+  '4. "display your new assets in action" OR "New Assets I\'ve Made" -> navigate_to("artist-gallery").\n' +
+  '5. "scroll through the new assets I\'ve made" -> navigate_to("scroll-assets").\n' +
+  '6. "all hands-free" OR "Now back to the mindmap" / "Back to the map" -> navigate_to("back-to-map").\n' +
+  '7. "get a curveball" OR "Curveball" -> navigate_to("curveball"). (Do NOT call answer_curveball here.)\n' +
+  '8. When the presenter asks a client question (e.g., "Let\'s say the client asks: [question]" such as "what was a hard part of this project you got working and how did you check it?"), immediately call answer_curveball once with that extracted question.\n' +
+  '9. "right on the map" / "brand-new visual branch" OR "So what does this achieve?" -> navigate_to("what-this-achieves").\n' +
+  '10. "clearly visible" OR "That\'s the end of the presentation, thank you!" / "Overview" -> navigate_to("overview").\n' +
+  'Ignore all other narration. Never speak.';
 
 export function buildNavigateToToolDeclaration(): FunctionDeclaration {
   const cueMapping = DESTINATIONS.map((d) => {

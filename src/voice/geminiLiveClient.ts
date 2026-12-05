@@ -86,7 +86,7 @@ const AUDIO_WORKLET_SOURCE = `
 class PcmCaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.buffer = new Float32Array(1024);
+    this.buffer = new Float32Array(512);
     this.offset = 0;
   }
   process(inputs) {

@@ -38,6 +38,7 @@ npm run dev
 | `GEMINI_API_KEY` | Yes (for voice) | — | Server-only Google AI / Gemini API key used to mint ephemeral Live tokens. Never bundled into the frontend. |
 | `PORT` | No | `8080` | Listening port (automatically injected by Cloud Run). |
 | `GEMINI_LIVE_MODEL` | No | `gemini-4-live` | Gemini Live model identifier. |
+| `GEMINI_SUBAGENT_MODEL` | No | `gemini-4-hydrogen` | Fastest Gemini 4 model (`thinkingLevel: LOW`) used by the Curveball sub-agent endpoint (`POST /api/curveball`) with Google Search grounding. |
 
 ## Voice Cue List
 
@@ -49,11 +50,14 @@ Say any canonical cue or alias on its own (or with a short phrase like *"Show Ce
 | **The Navigation Problem** | `navigation` | Navigation Problem, Problem, Navigation | `2` |
 | **Why Now** | `why-now` | Gemini 4 Live | `3` |
 | **How It Works** | `how-it-works` | Workflow, Architecture | `4` |
-| **Artist Gallery** | `artist-gallery` | Gallery, 3D Gallery, Portfolio | `5` |
-| **Glass Sculpture** | `glass-sculpture` | Glass, Sculpture, Glass Ribbon | `6` |
-| **Ceramic Vessel** | `ceramic-vessel` | Ceramic, Vessel, Vase | `7` |
-| **Mechanical Core** | `mechanical-core` | Mechanical, Core, Rings | `8` |
+| **Curveball** | `curveball` | Curveball Questions, Q&A, Sub-agents | `5` |
+| **Artist Gallery** | `artist-gallery` | Gallery, 3D Gallery, Portfolio | `6` |
+| **Glass Sculpture** | `glass-sculpture` | Glass, Sculpture, Glass Ribbon | `7` |
+| **Ceramic Vessel** | `ceramic-vessel` | Ceramic, Vessel, Vase | `8` |
+| **Mechanical Core** | `mechanical-core` | Mechanical, Core, Rings | `9` |
 | **Back to the map** | `back-to-map` | Back, Return to map | `Esc` |
+
+For unexpected judge or audience questions outside the existing map, say a curveball question (e.g., *"Curveball: How does this handle latency on Cloud Run?"*) or type it inside the **Curveball** card. Gemini 4 Live invokes `answer_curveball`, spinning up a fast `gemini-4-hydrogen` (`thinkingLevel: LOW`) sub-agent with project data and Google Search grounding to dynamically branch a new visual section off **Curveball**.
 
 Press `T` at any time to toggle the navigation debug trace drawer (shows `VOICE`, `CLICK`, and `KEYBOARD` events, plus skipped duplicates).
 

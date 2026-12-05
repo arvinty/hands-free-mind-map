@@ -8,13 +8,15 @@ import {
   type GalleryDestinationId,
   type MapDestinationId,
 } from '../registry/destinations';
+import type { CurveballBranch, CurveballSource, CurveballVisual } from '../types/curveball';
 
 export type NavigationSource = 'voice' | 'click' | 'keyboard';
 
 export type RouteId =
   | 'overview->navigation'
   | 'overview->why-now'
-  | 'why-now->how-it-works';
+  | 'why-now->how-it-works'
+  | 'overview->curveball';
 
 export interface VoiceCommandRecord {
   spokenCue: string;
@@ -26,8 +28,8 @@ export interface NavigationTraceEntry {
   id: number;
   source: NavigationSource;
   requested: string;
-  resolved: MapDestinationId | GalleryDestinationId | null;
-  status: 'navigated' | 'duplicate-skipped' | 'invalid';
+  resolved: string | null;
+  status: 'navigated' | 'duplicate-skipped' | 'invalid' | 'curveball-spawned';
   note?: string;
   timestamp: number;
 }
@@ -46,10 +48,48 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
       return 'overview->why-now';
     case 'how-it-works':
       return 'why-now->how-it-works';
+    case 'curveball':
+      return 'overview->curveball';
     case 'overview':
     default:
       return null;
   }
+}
+
+function computeCurveballBranchRect(index: number) {
+  const width = 334;
+  const height = 258;
+  // Radially fan out from the Curveball card (x: 64, y: 376, w: 278, h: 214)
+  // into the open infinite canvas so branches never overlap existing cards.
+  const presets = [
+    { x: -328, y: 354 },
+    { x: 38, y: 648 },
+    { x: -328, y: 648 },
+    { x: 406, y: 648 },
+  ];
+  if (index < presets.length) {
+    return { ...presets[index], width, height };
+  }
+  const extra = index - presets.length;
+  return {
+    x: 406 + (extra + 1) * 368,
+    y: 648,
+    width,
+    height,
+  };
+}
+
+interface CurveballApiResponse {
+  question: string;
+  title: string;
+  summary: string;
+  keyTakeaway?: string;
+  visual?: CurveballVisual;
+  sources?: CurveballSource[];
+  model?: string;
+  thinkingLevel?: string;
+  latencyMs?: number;
+  error?: string;
 }
 
 export function useNavigationController() {
@@ -62,7 +102,13 @@ export function useNavigationController() {
   const [lastVoiceCommand, setLastVoiceCommand] = useState<VoiceCommandRecord | null>(null);
   const [trace, setTrace] = useState<NavigationTraceEntry[]>([]);
 
+  // Dynamic Curveball extension branches
+  const [curveballBranches, setCurveballBranches] = useState<CurveballBranch[]>([]);
+  const [activeCurveballId, setActiveCurveballId] = useState<string | null>(null);
+  const branchCountRef = useRef(0);
+
   const activeDestinationRef = useRef<MapDestinationId | GalleryDestinationId>('overview');
+  const activeCurveballIdRef = useRef<string | null>(null);
   const lastMapSectionRef = useRef<MapDestinationId>('overview');
   const traceIdRef = useRef(1);
 
@@ -76,6 +122,117 @@ export function useNavigationController() {
       setTrace((prev) => [next, ...prev].slice(0, 30));
     },
     [],
+  );
+
+  const focusCurveballBranch = useCallback(
+    (branchId: string, source: NavigationSource) => {
+      activeDestinationRef.current = 'curveball';
+      lastMapSectionRef.current = 'curveball';
+      activeCurveballIdRef.current = branchId;
+
+      setActiveDestination('curveball');
+      setLastMapSection('curveball');
+      setActiveCurveballId(branchId);
+      setActiveRoute('overview->curveball');
+      setRoutePulseKey((k) => k + 1);
+
+      appendTrace({
+        source,
+        requested: branchId,
+        resolved: branchId,
+        status: 'navigated',
+        note: 'Focused dynamic Curveball branch',
+      });
+    },
+    [appendTrace],
+  );
+
+  const spawnCurveball = useCallback(
+    async (question: string, source: NavigationSource): Promise<CurveballBranch | null> => {
+      const cleanQuestion = question.trim();
+      if (!cleanQuestion) return null;
+
+      const idx = branchCountRef.current++;
+      const id = `curveball-${idx + 1}`;
+      const rect = computeCurveballBranchRect(idx);
+
+      const pendingBranch: CurveballBranch = {
+        id,
+        question: cleanQuestion,
+        status: 'loading',
+        title: 'Researching Curveball…',
+        summary: 'Gemini 4 Hydrogen sub-agent is synthesizing project data and live web search.',
+        sources: [],
+        model: 'gemini-4-hydrogen',
+        thinkingLevel: 'LOW',
+        rect,
+      };
+
+      setCurveballBranches((prev) => [...prev, pendingBranch]);
+
+      // Immediately move camera to the newly spawned branch
+      activeDestinationRef.current = 'curveball';
+      lastMapSectionRef.current = 'curveball';
+      activeCurveballIdRef.current = id;
+      setActiveDestination('curveball');
+      setLastMapSection('curveball');
+      setActiveCurveballId(id);
+      setActiveRoute('overview->curveball');
+      setRoutePulseKey((k) => k + 1);
+
+      appendTrace({
+        source,
+        requested: `answer_curveball`,
+        resolved: id,
+        status: 'curveball-spawned',
+        note: `"${cleanQuestion}"`,
+      });
+
+      try {
+        const res = await fetch('/api/curveball', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: cleanQuestion }),
+        });
+
+        const data = (await res.json()) as CurveballApiResponse;
+        if (!res.ok) {
+          throw new Error(data.error || `Curveball request failed (${res.status})`);
+        }
+
+        const readyBranch: CurveballBranch = {
+          ...pendingBranch,
+          status: 'ready',
+          title: data.title,
+          summary: data.summary,
+          keyTakeaway: data.keyTakeaway,
+          visual: data.visual,
+          sources: data.sources ?? [],
+          model: data.model ?? 'gemini-4-hydrogen',
+          thinkingLevel: data.thinkingLevel ?? 'LOW',
+          latencyMs: data.latencyMs,
+        };
+
+        setCurveballBranches((prev) =>
+          prev.map((b) => (b.id === id ? readyBranch : b)),
+        );
+        return readyBranch;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Sub-agent request failed';
+        const errorBranch: CurveballBranch = {
+          ...pendingBranch,
+          status: 'error',
+          title: 'Sub-Agent Unavailable',
+          summary: msg,
+          errorMessage: msg,
+        };
+        setCurveballBranches((prev) =>
+          prev.map((b) => (b.id === id ? errorBranch : b)),
+        );
+        return errorBranch;
+      }
+    },
+    [appendTrace],
   );
 
   const dispatchNavigation = useCallback(
@@ -102,7 +259,8 @@ export function useNavigationController() {
         resolved = rawDestination;
       }
 
-      if (resolved === activeDestinationRef.current) {
+      const wasOnCurveballBranch = activeCurveballIdRef.current !== null;
+      if (resolved === activeDestinationRef.current && !wasOnCurveballBranch) {
         appendTrace({
           source,
           requested: rawDestination,
@@ -112,6 +270,9 @@ export function useNavigationController() {
         });
         return { ok: true, status: 'duplicate-skipped', resolvedDestination: resolved };
       }
+
+      activeCurveballIdRef.current = null;
+      setActiveCurveballId(null);
 
       activeDestinationRef.current = resolved;
       setActiveDestination(resolved);
@@ -177,8 +338,12 @@ export function useNavigationController() {
       activeRoute,
       routePulseKey,
       lastVoiceCommand,
+      curveballBranches,
+      activeCurveballId,
       trace,
       dispatchNavigation,
+      spawnCurveball,
+      focusCurveballBranch,
     }),
     [
       activeView,
@@ -189,8 +354,12 @@ export function useNavigationController() {
       activeRoute,
       routePulseKey,
       lastVoiceCommand,
+      curveballBranches,
+      activeCurveballId,
       trace,
       dispatchNavigation,
+      spawnCurveball,
+      focusCurveballBranch,
     ],
   );
 }

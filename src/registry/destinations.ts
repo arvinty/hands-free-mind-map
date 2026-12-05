@@ -1,4 +1,9 @@
-export type MapDestinationId = 'overview' | 'navigation' | 'why-now' | 'how-it-works';
+export type MapDestinationId =
+  | 'overview'
+  | 'navigation'
+  | 'why-now'
+  | 'how-it-works'
+  | 'curveball';
 export type GalleryDestinationId =
   | 'artist-gallery'
   | 'glass-sculpture'
@@ -78,12 +83,22 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     accentColor: '#69577E',
   },
   {
+    id: 'curveball',
+    kind: 'map',
+    canonicalCue: 'Curveball',
+    visibleHeading: 'Curveball',
+    aliases: ['Curveball Questions', 'Q&A', 'Sub-agents', 'Dynamic Branch'],
+    shortcutKey: '5',
+    rect: { x: 64, y: 376, width: 278, height: 214 },
+    accentColor: '#9E622B',
+  },
+  {
     id: 'artist-gallery',
     kind: 'gallery',
     canonicalCue: 'Artist Gallery',
     visibleHeading: 'Artist Gallery',
     aliases: ['Gallery', '3D Gallery', 'Portfolio', '3D Artist Gallery'],
-    shortcutKey: '5',
+    shortcutKey: '6',
     camera: { position: [0, 4.6, 12], target: [0, 1.4, 0] },
     accentColor: '#69577E',
   },
@@ -93,7 +108,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Glass Sculpture',
     visibleHeading: 'Glass Sculpture',
     aliases: ['Glass', 'Sculpture', 'Glass Ribbon'],
-    shortcutKey: '6',
+    shortcutKey: '7',
     camera: { position: [-5, 2.6, 5.5], target: [-5, 1.6, 0] },
     accentColor: '#4A7C8C',
   },
@@ -103,7 +118,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Ceramic Vessel',
     visibleHeading: 'Ceramic Vessel',
     aliases: ['Ceramic', 'Vessel', 'Vase'],
-    shortcutKey: '7',
+    shortcutKey: '8',
     camera: { position: [0, 2.5, 5.4], target: [0, 1.6, 0] },
     accentColor: '#B3543A',
   },
@@ -113,7 +128,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Mechanical Core',
     visibleHeading: 'Mechanical Core',
     aliases: ['Mechanical', 'Core', 'Rings'],
-    shortcutKey: '8',
+    shortcutKey: '9',
     camera: { position: [5, 2.7, 5.5], target: [5, 1.6, 0] },
     accentColor: '#8B6D3B',
   },

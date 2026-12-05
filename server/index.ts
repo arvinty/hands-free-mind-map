@@ -2,22 +2,60 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 8080;
 const GEMINI_LIVE_MODEL = process.env.GEMINI_LIVE_MODEL || 'gemini-4-live';
+// Fastest Gemini 4 model & thinking configuration verified via API:
+// gemini-4-hydrogen + ThinkingLevel.LOW + Google Search grounding.
+const GEMINI_SUBAGENT_MODEL = process.env.GEMINI_SUBAGENT_MODEL || 'gemini-4-hydrogen';
+
+const PROJECT_DOSSIER = `
+PRESENTED PROJECT: Hands-Free Mind Map
+- Purpose: A voice-navigated browser presentation that explains and demonstrates itself on one continuous, asymmetric 1240x630 world-space mind map, with a seamless transition into an interactive 3D Artist Gallery.
+- Core Stack: React 19, TypeScript, Vite 6, React Three Fiber + Three.js, Express/Node 22, packaged as one single Cloud Run container service (serving static dist/ + API endpoints on process.env.PORT).
+- Voice Architecture:
+  - Browser captures 16 kHz 16-bit PCM mono audio via AudioWorklet (with ScriptProcessorNode fallback) and streams directly to Gemini 4 Live (gemini-4-live) over WebSocket.
+  - Credential security: GEMINI_API_KEY lives strictly on the Node server. Browser requests a single-use, short-lived ephemeral token from POST /api/token (ai.authTokens.create via v1alpha). Zero keys in frontend bundle or public repo.
+  - Deterministic navigation: Single typed destination registry (src/registry/destinations.ts) owns all map rectangles, 3D camera presets, aliases, and shortcuts. Gemini Live calls navigate_to({ destination }) and the app validates IDs, skips duplicate trips, retargets mid-animation smoothly, and keeps spoken assistant audio muted.
+- Existing Mind-Map Sections:
+  1. Hands-Free Mind Map (overview) — centre ink-green anchor.
+  2. The Navigation Problem — non-linear presentations force presenters to hunt for details while speaking.
+  3. Why Now — Gemini 4 Live makes voice-to-navigation fast enough (~0.39s TTFA) to feel natural live.
+  4. How It Works — 3-step loop (Speak -> Resolve -> Move) + Artist Gallery entry.
+  5. Curveball — Gemini 4 Live spins up fast Gemini 4 Hydrogen sub-agents (thinkingLevel: LOW) with full project context + live Google Search grounding to dynamically branch the mind map for unexpected judge/audience questions.
+- 3D Artist Gallery:
+  - Persistent Three.js Canvas (42 deg FOV) with 3 original procedural artworks on labelled plinths at x = -5, 0, 5:
+    - Glass Sculpture (folded translucent ribbon)
+    - Ceramic Vessel (lathed stoneware vase with restrained glaze bands)
+    - Mechanical Core (interlocking brass & gunmetal gimbal rings with machined pins)
+  - Smooth camera position + look-at interpolation staying in front of plinths; same Gemini Live session persists across map and gallery.
+`;
+
+function extractJsonObject(raw: string): Record<string, unknown> {
+  const trimmed = raw.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const start = candidate.indexOf('{');
+  const end = candidate.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('Sub-agent response did not contain a JSON object.');
+  }
+  return JSON.parse(candidate.slice(start, end + 1)) as Record<string, unknown>;
+}
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '16kb' }));
+app.use(express.json({ limit: '32kb' }));
 
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     model: GEMINI_LIVE_MODEL,
+    subagentModel: GEMINI_SUBAGENT_MODEL,
     configured: Boolean(process.env.GEMINI_API_KEY),
   });
 });
@@ -65,6 +103,122 @@ app.post('/api/token', async (_req, res) => {
     console.error('[token] Ephemeral token creation failed:', message);
     res.status(502).json({
       error: 'Could not create ephemeral Gemini Live token.',
+    });
+  }
+});
+
+app.post('/api/curveball', async (req, res) => {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    res.status(503).json({
+      error: 'GEMINI_API_KEY is not configured on the server.',
+    });
+    return;
+  }
+
+  const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+  if (!question) {
+    res.status(400).json({ error: 'Missing required "question" field.' });
+    return;
+  }
+
+  const startedAt = Date.now();
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+
+    const prompt = `You are a fast Gemini 4 sub-agent expanding a live mind-map presentation to answer an unexpected judge or audience curveball question.
+
+PROJECT CONTEXT:
+${PROJECT_DOSSIER}
+
+CURVEBALL QUESTION:
+"${question}"
+
+INSTRUCTIONS:
+1. Answer using the project context above. If the question asks about external facts, benchmarks, competitors, pricing, or recent web info, use Google Search grounding to verify facts.
+2. Keep text crisp and projector-readable (short headline, 1-2 sentence summary under 190 chars).
+3. Design ONE dominant visual that carries the answer at a glance. Choose the single best visual type from:
+   - "bars": 3 to 4 horizontal comparison bars (normalized value 15..100, concise label <= 18 chars, crisp displayValue <= 14 chars, mark the best/featured bar with highlight: true)
+   - "diagram": 3 connected architecture/workflow steps (each node: label <= 16 chars, detail <= 28 chars)
+   - "stat": 1 hero metric (heroValue <= 12 chars, heroLabel <= 28 chars) + 2 supporting mini-metrics (label <= 18 chars, value <= 16 chars)
+4. Respond with ONLY a valid JSON object matching this exact schema (no prose outside JSON):
+{
+  "title": "2 to 5 word section title",
+  "summary": "Clear 1-2 sentence answer under 190 characters.",
+  "keyTakeaway": "Short punchy takeaway under 70 characters.",
+  "visual": {
+    "type": "bars" | "diagram" | "stat",
+    "caption": "Short visual title under 38 chars",
+    ...fields for chosen type
+  }
+}`;
+
+    const response = await ai.models.generateContent({
+      model: GEMINI_SUBAGENT_MODEL,
+      contents: prompt,
+      config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        tools: [{ googleSearch: {} }],
+        temperature: 0.3,
+      },
+    });
+
+    const rawText = response.text ?? '';
+    const parsed = extractJsonObject(rawText);
+
+    const groundingChunks =
+      response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+    const sources: Array<{ title: string; uri?: string }> = [];
+    const seen = new Set<string>();
+    for (const chunk of groundingChunks) {
+      const web = chunk.web;
+      if (web?.title && !seen.has(web.title)) {
+        seen.add(web.title);
+        sources.push({ title: web.title, uri: web.uri });
+        if (sources.length >= 2) break;
+      }
+    }
+
+    const title =
+      typeof parsed.title === 'string' && parsed.title.trim()
+        ? parsed.title.trim()
+        : question.slice(0, 36);
+    const summary =
+      typeof parsed.summary === 'string' && parsed.summary.trim()
+        ? parsed.summary.trim()
+        : 'Generated live by the Gemini 4 Hydrogen sub-agent.';
+    const keyTakeaway =
+      typeof parsed.keyTakeaway === 'string' && parsed.keyTakeaway.trim()
+        ? parsed.keyTakeaway.trim()
+        : undefined;
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      question,
+      title,
+      summary,
+      keyTakeaway,
+      visual: parsed.visual ?? {
+        type: 'stat',
+        caption: 'Live Sub-Agent Answer',
+        heroValue: 'G4',
+        heroLabel: 'Hydrogen Sub-Agent',
+        metrics: [
+          { label: 'Model', value: GEMINI_SUBAGENT_MODEL },
+          { label: 'Grounding', value: sources.length > 0 ? 'Google Search' : 'Project Data' },
+        ],
+      },
+      sources,
+      model: GEMINI_SUBAGENT_MODEL,
+      thinkingLevel: 'LOW',
+      latencyMs: Date.now() - startedAt,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    console.error('[curveball] Sub-agent generation failed:', message);
+    res.status(502).json({
+      error: 'Curveball sub-agent failed to expand the mind map.',
     });
   }
 });

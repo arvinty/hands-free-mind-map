@@ -1,5 +1,9 @@
 import { GoogleGenAI, Modality, type LiveServerMessage, type Session } from '@google/genai';
-import { buildNavigateToToolDeclaration, LIVE_SYSTEM_INSTRUCTION } from './navigationTool';
+import {
+  buildAnswerCurveballToolDeclaration,
+  buildNavigateToToolDeclaration,
+  LIVE_SYSTEM_INSTRUCTION,
+} from './navigationTool';
 
 export type VoiceConnectionState =
   | 'idle'
@@ -21,6 +25,7 @@ export interface GeminiLiveClientOptions {
     status: string;
     resolvedDestination: string | null;
   };
+  onCurveballToolCall: (question: string) => void;
 }
 
 interface TokenResponse {
@@ -258,7 +263,8 @@ export class GeminiLiveClient {
       httpOptions: { apiVersion: 'v1alpha' },
     });
 
-    const toolDeclaration = buildNavigateToToolDeclaration();
+    const navToolDeclaration = buildNavigateToToolDeclaration();
+    const curveballToolDeclaration = buildAnswerCurveballToolDeclaration();
 
     const session = await ai.live.connect({
       model,
@@ -268,7 +274,7 @@ export class GeminiLiveClient {
         systemInstruction: {
           parts: [{ text: LIVE_SYSTEM_INSTRUCTION }],
         },
-        tools: [{ functionDeclarations: [toolDeclaration] }],
+        tools: [{ functionDeclarations: [navToolDeclaration, curveballToolDeclaration] }],
       },
       callbacks: {
         onopen: () => {
@@ -315,6 +321,23 @@ export class GeminiLiveClient {
             status: result.status,
             destination: result.resolvedDestination,
             instruction: 'Navigation completed. Remain silent.',
+          },
+        };
+      }
+
+      if (call.name === 'answer_curveball') {
+        const args = (call.args ?? {}) as Record<string, unknown>;
+        const question = typeof args.question === 'string' ? args.question.trim() : '';
+        if (question) {
+          this.options.onCurveballToolCall(question);
+        }
+        return {
+          id: call.id,
+          name: call.name,
+          response: {
+            ok: Boolean(question),
+            status: question ? 'curveball-spawned' : 'missing-question',
+            instruction: 'Curveball sub-agent launched and camera moved. Remain silent.',
           },
         };
       }

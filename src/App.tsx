@@ -10,6 +10,7 @@ declare global {
   interface Window {
     __presentation?: {
       dispatch: (destination: string, source?: 'voice' | 'click' | 'keyboard', cue?: string) => unknown;
+      spawnCurveball: (question: string, source?: 'voice' | 'click' | 'keyboard') => Promise<unknown>;
       getState: () => unknown;
     };
   }
@@ -26,6 +27,8 @@ export function App() {
   const liveClientRef = useRef<GeminiLiveClient | null>(null);
   const dispatchRef = useRef(nav.dispatchNavigation);
   dispatchRef.current = nav.dispatchNavigation;
+  const spawnCurveballRef = useRef(nav.spawnCurveball);
+  spawnCurveballRef.current = nav.spawnCurveball;
 
   useEffect(() => {
     const client = new GeminiLiveClient({
@@ -36,6 +39,9 @@ export function App() {
       onMicLevel: (level) => setMicLevel(level),
       onNavigateToolCall: ({ destination, spokenCue }) => {
         return dispatchRef.current(destination, 'voice', spokenCue);
+      },
+      onCurveballToolCall: (question) => {
+        void spawnCurveballRef.current(question, 'voice');
       },
     });
     liveClientRef.current = client;
@@ -81,9 +87,13 @@ export function App() {
   useEffect(() => {
     window.__presentation = {
       dispatch: (dest, source = 'click', cue) => nav.dispatchNavigation(dest, source, cue),
+      spawnCurveball: (question, source = 'voice') => nav.spawnCurveball(question, source),
       getState: () => ({
         activeView: nav.activeView,
         activeDestination: nav.activeDestination,
+        activeCurveballId: nav.activeCurveballId,
+        curveballCount: nav.curveballBranches.length,
+        curveballBranches: nav.curveballBranches,
         lastMapSection: nav.lastMapSection,
         lastVoiceCommand: nav.lastVoiceCommand,
         traceCount: nav.trace.length,
@@ -139,7 +149,13 @@ export function App() {
         activeRoute={nav.activeRoute}
         routePulseKey={nav.routePulseKey}
         lastVoiceCommand={nav.lastVoiceCommand}
+        curveballBranches={nav.curveballBranches}
+        activeCurveballId={nav.activeCurveballId}
         onNavigate={handleNavigate}
+        onSpawnCurveball={(q, source) => {
+          void nav.spawnCurveball(q, source);
+        }}
+        onFocusCurveball={nav.focusCurveballBranch}
       />
 
       <ArtistGallery

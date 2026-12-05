@@ -9,6 +9,8 @@ import {
   type MapDestinationId,
 } from '../registry/destinations';
 import type { NavigationSource, RouteId, VoiceCommandRecord } from '../state/useNavigationController';
+import type { CurveballBranch } from '../types/curveball';
+import { CurveballVisualCard } from './CurveballVisualCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface MindMapCanvasProps {
@@ -17,22 +19,35 @@ interface MindMapCanvasProps {
   activeRoute: RouteId | null;
   routePulseKey: number;
   lastVoiceCommand: VoiceCommandRecord | null;
+  curveballBranches: CurveballBranch[];
+  activeCurveballId: string | null;
   onNavigate: (destination: DestinationId, source: NavigationSource) => void;
+  onSpawnCurveball: (question: string, source: NavigationSource) => void;
+  onFocusCurveball: (branchId: string, source: NavigationSource) => void;
 }
 
 interface CameraPose {
-  x: number; // world x at viewport center
-  y: number; // world y at viewport center
+  x: number;
+  y: number;
   scale: number;
 }
 
 function computeTargetPose(
   destination: MapDestinationId,
+  activeCurveballBranch: CurveballBranch | undefined,
   viewportW: number,
   viewportH: number,
 ): CameraPose {
   const safeW = Math.max(320, viewportW);
   const safeH = Math.max(240, viewportH);
+
+  if (activeCurveballBranch) {
+    const r = activeCurveballBranch.rect;
+    const cx = r.x + r.width / 2;
+    const cy = r.y + r.height / 2;
+    const scale = Math.min((safeW * 0.72) / r.width, (safeH * 0.72) / r.height);
+    return { x: cx, y: cy, scale };
+  }
 
   if (destination === 'overview') {
     const margin = 0.94;
@@ -48,7 +63,6 @@ function computeTargetPose(
   const cx = rect.x + rect.width / 2;
   const cy = rect.y + rect.height / 2;
 
-  // Comfortable margin so the focused card fills ~72% of viewport width/height cleanly on a projector
   const targetFillW = safeW * 0.72;
   const targetFillH = safeH * 0.72;
   const scale = Math.min(targetFillW / rect.width, targetFillH / rect.height);
@@ -56,9 +70,7 @@ function computeTargetPose(
   return { x: cx, y: cy, scale };
 }
 
-// Asymmetric sweeping curves adapted from Openclipart 324229 (arrowhead removed)
-// connecting the exact card edges in 1240x630 world space.
-const CONNECTOR_PATHS: Record<
+const CONNECTOR_SPECS: Record<
   RouteId,
   {
     d: string;
@@ -69,33 +81,53 @@ const CONNECTOR_PATHS: Record<
 > = {
   // Centre (Hands-Free Mind Map) -> The Navigation Problem (terracotta)
   'overview->navigation': {
-    d: 'M 432 353 C 392 276, 368 232, 304 202 C 282 191, 268 188, 254 186',
+    d: 'M 426 353 C 402 292, 396 250, 368 228',
     color: '#B3543A',
     baseWidth: 2.8,
     activeWidth: 4.0,
   },
   // Centre (Hands-Free Mind Map) -> Why Now (muted violet)
   'overview->why-now': {
-    d: 'M 638 353 C 674 282, 706 238, 766 202',
+    d: 'M 622 353 C 656 294, 678 264, 718 288',
     color: '#69577E',
     baseWidth: 2.8,
     activeWidth: 4.0,
   },
   // Why Now -> How It Works (smaller offshoot, muted violet)
   'why-now->how-it-works': {
-    d: 'M 946 288 C 974 318, 996 334, 1024 359',
+    d: 'M 946 288 C 986 312, 1004 330, 1018 359',
     color: '#69577E',
     baseWidth: 2.1,
     activeWidth: 3.2,
   },
+  // Centre (Hands-Free Mind Map) -> Curveball (warm antique ochre)
+  'overview->curveball': {
+    d: 'M 379 476 C 364 484, 355 486, 342 484',
+    color: '#9E622B',
+    baseWidth: 2.6,
+    activeWidth: 3.8,
+  },
 };
 
-// Keep connector endpoints cleanly attached to card edges
-const REFINED_CONNECTOR_PATHS: Record<RouteId, string> = {
-  'overview->navigation': 'M 426 353 C 402 292, 396 250, 368 228',
-  'overview->why-now': 'M 622 353 C 656 294, 678 264, 718 288',
-  'why-now->how-it-works': 'M 946 288 C 986 312, 1004 330, 1018 359',
-};
+function buildBranchConnectorPath(branch: CurveballBranch): string {
+  const cbRect = DESTINATION_BY_ID['curveball'].rect!;
+  const cbLeft = cbRect.x;
+  const cbBottom = cbRect.y + cbRect.height;
+  const cbMidY = cbRect.y + cbRect.height / 2;
+  const cbMidX = cbRect.x + cbRect.width / 2;
+
+  const br = branch.rect;
+  // Branch to the left of Curveball
+  if (br.x + br.width <= cbLeft + 10) {
+    const endX = br.x + br.width;
+    const endY = br.y + br.height / 2;
+    return `M ${cbLeft} ${cbMidY} C ${cbLeft - 24} ${cbMidY}, ${endX + 24} ${endY}, ${endX} ${endY}`;
+  }
+  // Branch below Curveball
+  const endX = br.x + br.width / 2;
+  const endY = br.y;
+  return `M ${cbMidX} ${cbBottom} C ${cbMidX} ${cbBottom + 28}, ${endX} ${endY - 28}, ${endX} ${endY}`;
+}
 
 export function MindMapCanvas({
   visible,
@@ -103,13 +135,18 @@ export function MindMapCanvas({
   activeRoute,
   routePulseKey,
   lastVoiceCommand,
+  curveballBranches,
+  activeCurveballId,
   onNavigate,
+  onSpawnCurveball,
+  onFocusCurveball,
 }: MindMapCanvasProps) {
   const reducedMotion = useReducedMotion();
   const [viewport, setViewport] = useState(() => ({
     w: typeof window !== 'undefined' ? window.innerWidth : 1280,
     h: typeof window !== 'undefined' ? window.innerHeight : 720,
   }));
+  const [curveballDraft, setCurveballDraft] = useState('');
 
   useEffect(() => {
     const onResize = () => {
@@ -119,9 +156,14 @@ export function MindMapCanvas({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  const activeCurveballBranch = useMemo(
+    () => curveballBranches.find((b) => b.id === activeCurveballId),
+    [curveballBranches, activeCurveballId],
+  );
+
   const targetPose = useMemo(
-    () => computeTargetPose(activeDestination, viewport.w, viewport.h),
-    [activeDestination, viewport.w, viewport.h],
+    () => computeTargetPose(activeDestination, activeCurveballBranch, viewport.w, viewport.h),
+    [activeDestination, activeCurveballBranch, viewport.w, viewport.h],
   );
 
   const worldRef = useRef<HTMLDivElement | null>(null);
@@ -154,7 +196,6 @@ export function MindMapCanvas({
 
       const cur = currentPoseRef.current;
       const tgt = targetPoseRef.current;
-      // Exponential smoothing from current pose -> seamlessly retargets mid-animation without snapping
       const lambda = 7.2;
       const alpha = 1 - Math.exp(-lambda * dt);
 
@@ -191,7 +232,6 @@ export function MindMapCanvas({
     };
   }, [targetPose, viewport.w, viewport.h, reducedMotion]);
 
-  // Apply initial transform immediately on mount
   useEffect(() => {
     applyTransform(currentPoseRef.current, viewport.w, viewport.h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -201,16 +241,25 @@ export function MindMapCanvas({
   const navRect = DESTINATION_BY_ID['navigation'].rect!;
   const whyRect = DESTINATION_BY_ID['why-now'].rect!;
   const howRect = DESTINATION_BY_ID['how-it-works'].rect!;
+  const curveballRect = DESTINATION_BY_ID['curveball'].rect!;
 
-  const isFocused = activeDestination !== 'overview';
+  const isFocused = activeDestination !== 'overview' || activeCurveballId !== null;
   const [mapThumbMissing, setMapThumbMissing] = useState(false);
   const [galleryThumbMissing, setGalleryThumbMissing] = useState(false);
+
+  const handleCurveballSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = curveballDraft.trim();
+    if (!q) return;
+    setCurveballDraft('');
+    onSpawnCurveball(q, 'click');
+  };
 
   return (
     <div
       className={`mindmap-viewport ${visible ? '' : 'mindmap-viewport--hidden'}`}
       aria-hidden={!visible}
-      data-active-destination={activeDestination}
+      data-active-destination={activeCurveballId ?? activeDestination}
     >
       <div
         ref={worldRef}
@@ -238,20 +287,19 @@ export function MindMapCanvas({
           className="world-ornament world-ornament--scroll-bl"
         />
 
-        {/* Inline SVG asymmetric connectors with route highlight and single pulse */}
+        {/* Inline SVG asymmetric connectors + dynamic curveball branch curves */}
         <svg
           className="mindmap-connectors"
           viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
           aria-hidden="true"
         >
-          {(Object.keys(CONNECTOR_PATHS) as RouteId[]).map((routeId) => {
-            const spec = CONNECTOR_PATHS[routeId];
-            const pathD = REFINED_CONNECTOR_PATHS[routeId];
+          {(Object.keys(CONNECTOR_SPECS) as RouteId[]).map((routeId) => {
+            const spec = CONNECTOR_SPECS[routeId];
             const isActive = activeRoute === routeId;
             return (
               <g key={routeId}>
                 <path
-                  d={pathD}
+                  d={spec.d}
                   className="connector-base"
                   stroke={spec.color}
                   strokeWidth={isActive ? spec.activeWidth : spec.baseWidth}
@@ -260,11 +308,38 @@ export function MindMapCanvas({
                 {isActive && !reducedMotion && (
                   <path
                     key={`${routeId}-${routePulseKey}`}
-                    d={pathD}
+                    d={spec.d}
                     pathLength={100}
                     className="connector-pulse"
                     stroke="#FFFDF8"
                     strokeWidth={spec.activeWidth + 1.1}
+                  />
+                )}
+              </g>
+            );
+          })}
+
+          {curveballBranches.map((branch) => {
+            const d = buildBranchConnectorPath(branch);
+            const isActive = activeCurveballId === branch.id;
+            return (
+              <g key={branch.id}>
+                <path
+                  d={d}
+                  className="connector-base"
+                  stroke="#9E622B"
+                  strokeWidth={isActive ? 3.6 : 2.3}
+                  strokeOpacity={isActive ? 0.94 : 0.52}
+                  strokeDasharray={branch.status === 'loading' ? '6 5' : undefined}
+                />
+                {isActive && !reducedMotion && (
+                  <path
+                    key={`${branch.id}-${routePulseKey}`}
+                    d={d}
+                    pathLength={100}
+                    className="connector-pulse"
+                    stroke="#FFFDF8"
+                    strokeWidth={4.4}
                   />
                 )}
               </g>
@@ -277,7 +352,7 @@ export function MindMapCanvas({
           role="button"
           tabIndex={0}
           aria-label="Overview: Hands-Free Mind Map"
-          className={`map-card map-card--overview ${activeDestination === 'overview' ? 'map-card--active' : ''}`}
+          className={`map-card map-card--overview ${activeDestination === 'overview' && !activeCurveballId ? 'map-card--active' : ''}`}
           style={{
             left: overviewRect.x,
             top: overviewRect.y,
@@ -338,13 +413,7 @@ export function MindMapCanvas({
               ) : (
                 <svg viewBox="0 0 124 63" width="100%" height="100%" aria-hidden="true">
                   <rect width="124" height="63" fill="#F6F1E7" />
-                  <path d="M43 35 C40 28 38 24 36 22" stroke="#B3543A" strokeWidth="1.2" fill="none" />
-                  <path d="M62 35 C66 29 68 27 72 29" stroke="#69577E" strokeWidth="1.2" fill="none" />
-                  <path d="M95 29 C99 31 101 33 102 36" stroke="#69577E" strokeWidth="1" fill="none" />
                   <rect x="38" y="35" width="34" height="22" rx="2" fill="#1E3A32" />
-                  <rect x="7" y="9" width="30" height="24" rx="2" fill="#FBF8F2" stroke="#B3543A" strokeWidth="1" />
-                  <rect x="65" y="5" width="36" height="23" rx="2" fill="#FBF8F2" stroke="#69577E" strokeWidth="1" />
-                  <rect x="91" y="36" width="26" height="23" rx="2" fill="#FBF8F2" stroke="#69577E" strokeWidth="1" />
                 </svg>
               )}
             </div>
@@ -405,7 +474,7 @@ export function MindMapCanvas({
           </div>
         </section>
 
-        {/* 4. How It Works (smaller offshoot of Why Now + Artist Gallery entry) */}
+        {/* 4. How It Works */}
         <section
           role="button"
           tabIndex={0}
@@ -457,13 +526,6 @@ export function MindMapCanvas({
               ) : (
                 <svg viewBox="0 0 82 48" width="100%" height="100%" aria-hidden="true">
                   <rect width="82" height="48" fill="#E8E0D2" />
-                  <rect x="0" y="34" width="82" height="14" fill="#D4C8B4" />
-                  <rect x="13" y="24" width="12" height="14" fill="#FBF8F2" stroke="#C5B9A5" />
-                  <rect x="35" y="24" width="12" height="14" fill="#FBF8F2" stroke="#C5B9A5" />
-                  <rect x="57" y="24" width="12" height="14" fill="#FBF8F2" stroke="#C5B9A5" />
-                  <circle cx="19" cy="18" r="4.5" fill="#77AAB5" fillOpacity="0.7" />
-                  <ellipse cx="41" cy="18" rx="3.8" ry="5.5" fill="#B3543A" />
-                  <circle cx="63" cy="18" r="4.5" fill="none" stroke="#8B6D3B" strokeWidth="2" />
                 </svg>
               )}
             </div>
@@ -473,6 +535,117 @@ export function MindMapCanvas({
             </div>
           </button>
         </section>
+
+        {/* 5. Curveball (Dynamic Gemini 4 Hydrogen Sub-Agent Expansion) */}
+        <section
+          role="button"
+          tabIndex={0}
+          aria-label="Curveball"
+          className={`map-card map-card--curveball ${activeDestination === 'curveball' && !activeCurveballId ? 'map-card--active' : ''}`}
+          style={{
+            left: curveballRect.x,
+            top: curveballRect.y,
+            width: curveballRect.width,
+            height: curveballRect.height,
+          }}
+          onClick={() => onNavigate('curveball', 'click')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigate('curveball', 'keyboard');
+            }
+          }}
+        >
+          <div className="curveball-header-row">
+            <span className="map-card__eyebrow">04 · Live Sub-Agents</span>
+            <span className="curveball-model-pill">gemini-4-hydrogen · LOW</span>
+          </div>
+          <h2 className="map-card__title">Curveball</h2>
+          <p className="map-card__body">
+            When a judge asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
+            sub-agent—with full project data and live web search—to branch a new visual answer.
+          </p>
+
+          <form
+            className="curveball-form"
+            onSubmit={handleCurveballSubmit}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <input
+              type="text"
+              className="curveball-input"
+              value={curveballDraft}
+              onChange={(e) => setCurveballDraft(e.target.value)}
+              placeholder="Ask a judge curveball…"
+              aria-label="Ask a curveball question"
+            />
+            <button type="submit" className="curveball-submit">
+              Branch
+            </button>
+          </form>
+        </section>
+
+        {/* Dynamically branched Curveball Extension Cards */}
+        {curveballBranches.map((branch) => {
+          const isActive = activeCurveballId === branch.id;
+          return (
+            <section
+              key={branch.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Curveball answer: ${branch.title}`}
+              className={`map-card map-card--curveball-branch ${isActive ? 'map-card--active' : ''}`}
+              style={{
+                left: branch.rect.x,
+                top: branch.rect.y,
+                width: branch.rect.width,
+                height: branch.rect.height,
+              }}
+              onClick={() => onFocusCurveball(branch.id, 'click')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onFocusCurveball(branch.id, 'keyboard');
+                }
+              }}
+            >
+              <div className="cb-branch-top">
+                <span className="cb-branch-eyebrow">
+                  Curveball · {branch.model}
+                  {branch.latencyMs ? ` · ${(branch.latencyMs / 1000).toFixed(1)}s` : ''}
+                </span>
+                {branch.sources.length > 0 && (
+                  <span className="cb-branch-grounded">Web Grounded</span>
+                )}
+              </div>
+
+              <h3 className="cb-branch-title">{branch.title}</h3>
+
+              {/* Dominant Visual */}
+              {branch.status === 'loading' ? (
+                <div className="cb-visual cb-visual--loading">
+                  <div className="cb-loading-pulse" />
+                  <span>Synthesizing project data &amp; live search…</span>
+                </div>
+              ) : branch.visual ? (
+                <CurveballVisualCard visual={branch.visual} />
+              ) : null}
+
+              <p className="cb-branch-summary">{branch.summary}</p>
+
+              <div className="cb-branch-footer">
+                <span className="cb-branch-q" title={branch.question}>
+                  Q: “{branch.question}”
+                </span>
+                {branch.sources.length > 0 && (
+                  <span className="cb-branch-sources">
+                    {branch.sources.map((s) => s.title).join(' · ')}
+                  </span>
+                )}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

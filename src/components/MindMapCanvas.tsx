@@ -247,7 +247,6 @@ export function MindMapCanvas({
   curveballBranches,
   activeCurveballId,
   onNavigate,
-  onSpawnCurveball,
   onFocusCurveball,
 }: MindMapCanvasProps) {
   const reducedMotion = useReducedMotion();
@@ -656,11 +655,11 @@ export function MindMapCanvas({
           </p>
         </section>
 
-        {/* 2. The Navigation Problem */}
+        {/* 2. An Outdated Presentation Style */}
         <section
           role="button"
           tabIndex={0}
-          aria-label="The Navigation Problem"
+          aria-label="An Outdated Presentation Style"
           className={`map-card map-card--navigation ${activeDestination === 'navigation' ? 'map-card--active' : ''}`}
           style={{
             left: navRect.x,
@@ -678,7 +677,7 @@ export function MindMapCanvas({
         >
           <NavigationArtAccent />
           <span className="map-card__eyebrow">The Problem</span>
-          <h2 className="map-card__title">The Navigation Problem</h2>
+          <h2 className="map-card__title">An Outdated Presentation Style</h2>
           <p className="map-card__body">
             Using PowerPoint decks for work presentations have always been clunky, locking you into
             a rigid slide-by-slide flow. When a conversation jumps ahead or circles back, you’re

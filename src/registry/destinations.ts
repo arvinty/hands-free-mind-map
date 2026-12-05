@@ -58,9 +58,15 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
   {
     id: 'navigation',
     kind: 'map',
-    canonicalCue: 'The Navigation Problem',
-    visibleHeading: 'The Navigation Problem',
-    aliases: ['Navigation Problem', 'Problem', 'Navigation'],
+    canonicalCue: 'An Outdated Presentation Style',
+    visibleHeading: 'An Outdated Presentation Style',
+    aliases: [
+      'Outdated Presentation Style',
+      'The Navigation Problem',
+      'Navigation Problem',
+      'Problem',
+      'Navigation',
+    ],
     shortcutKey: '2',
     rect: { x: 78, y: 76, width: 298, height: 245 },
     accentColor: '#B3543A',

@@ -38,8 +38,8 @@ export interface DestinationDefinition {
   accentColor?: string;
 }
 
-export const WORLD_WIDTH = 1240;
-export const WORLD_HEIGHT = 630;
+export const WORLD_WIDTH = 1380;
+export const WORLD_HEIGHT = 720;
 export const GALLERY_FOV = 42;
 
 export const DESTINATIONS: readonly DestinationDefinition[] = [
@@ -50,7 +50,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'On Cue',
     aliases: ['Hands-Free Mind Map', 'Center', 'Title', 'Start', 'Home'],
     shortcutKey: '0',
-    rect: { x: 379, y: 353, width: 344, height: 220 },
+    rect: { x: 518, y: 386, width: 344, height: 220 },
     accentColor: '#1E3A32',
   },
   {
@@ -66,7 +66,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
       'Zoom out',
     ],
     shortcutKey: '1',
-    rect: { x: 379, y: 353, width: 344, height: 220 },
+    rect: { x: 518, y: 386, width: 344, height: 220 },
     accentColor: '#1E3A32',
   },
   {
@@ -76,7 +76,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'The Navigation Problem',
     aliases: ['Navigation Problem', 'Problem', 'Navigation'],
     shortcutKey: '2',
-    rect: { x: 70, y: 88, width: 298, height: 245 },
+    rect: { x: 78, y: 76, width: 298, height: 245 },
     accentColor: '#B3543A',
   },
   {
@@ -86,7 +86,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'Why Now',
     aliases: ['Gemini 4 Live', 'Why Now?'],
     shortcutKey: '3',
-    rect: { x: 646, y: 54, width: 360, height: 234 },
+    rect: { x: 742, y: 58, width: 360, height: 234 },
     accentColor: '#69577E',
   },
   {
@@ -96,7 +96,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'How It Works',
     aliases: ['Workflow', 'Architecture'],
     shortcutKey: '4',
-    rect: { x: 907, y: 359, width: 264, height: 230 },
+    rect: { x: 1036, y: 404, width: 264, height: 230 },
     accentColor: '#69577E',
   },
   {
@@ -106,7 +106,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'Curveball',
     aliases: ['Curveball Questions', 'Q&A', 'Sub-agents', 'Dynamic Branch'],
     shortcutKey: '5',
-    rect: { x: 64, y: 376, width: 278, height: 214 },
+    rect: { x: 74, y: 416, width: 278, height: 214 },
     accentColor: '#9E622B',
   },
   {

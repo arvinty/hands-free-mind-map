@@ -78,8 +78,8 @@ button:focus-visible,
   position: absolute;
   left: 0;
   top: 0;
-  width: 1240px;
-  height: 630px;
+  width: 1380px;
+  height: 720px;
   transform-origin: 0 0;
   will-change: transform;
 }
@@ -87,9 +87,9 @@ button:focus-visible,
 /* Subtle archival paper frame inside world */
 .mindmap-paper-frame {
   position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(30, 58, 50, 0.09);
-  border-radius: 6px;
+  inset: 18px;
+  border: 1px solid rgba(30, 58, 50, 0.11);
+  border-radius: 8px;
   pointer-events: none;
 }
 
@@ -102,29 +102,29 @@ button:focus-visible,
 }
 
 .world-ornament--corner-tl {
-  left: 32px;
-  top: 28px;
-  width: 116px;
+  left: 26px;
+  top: 24px;
+  width: 112px;
   height: auto;
   transform: scaleX(-1);
-  opacity: 0.44;
+  opacity: 0.46;
 }
 
 .world-ornament--corner-br {
-  left: 1146px;
-  top: 534px;
-  width: 74px;
+  right: 26px;
+  bottom: 24px;
+  width: 96px;
   height: auto;
   transform: rotate(90deg);
-  opacity: 0.36;
+  opacity: 0.42;
 }
 
 .world-ornament--scroll-bl {
-  left: 746px;
-  top: 536px;
-  width: 144px;
+  left: 616px;
+  top: 636px;
+  width: 148px;
   height: auto;
-  opacity: 0.46;
+  opacity: 0.5;
 }
 
 .mindmap-world--focused .world-ornament--corner-tl,
@@ -136,8 +136,8 @@ button:focus-visible,
 .mindmap-connectors {
   position: absolute;
   inset: 0;
-  width: 1240px;
-  height: 630px;
+  width: 1380px;
+  height: 720px;
   pointer-events: none;
   overflow: visible;
 }

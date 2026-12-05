@@ -59,21 +59,21 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
 function computeCurveballBranchRect(index: number) {
   const width = 334;
   const height = 258;
-  // Radially fan out from the Curveball card (x: 64, y: 376, w: 278, h: 214)
+  // Radially fan out from the Curveball card (x: 74, y: 416, w: 278, h: 214)
   // into the open infinite canvas so branches never overlap existing cards.
   const presets = [
-    { x: -328, y: 354 },
-    { x: 38, y: 648 },
-    { x: -328, y: 648 },
-    { x: 406, y: 648 },
+    { x: -332, y: 394 },
+    { x: 46, y: 716 },
+    { x: -332, y: 716 },
+    { x: 424, y: 716 },
   ];
   if (index < presets.length) {
     return { ...presets[index], width, height };
   }
   const extra = index - presets.length;
   return {
-    x: 406 + (extra + 1) * 368,
-    y: 648,
+    x: 424 + (extra + 1) * 372,
+    y: 716,
     width,
     height,
   };

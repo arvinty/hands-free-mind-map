@@ -277,6 +277,17 @@ export function MindMapCanvas({
   const targetPoseRef = useRef<CameraPose>(targetPose);
   const rafRef = useRef<number | null>(null);
 
+  // Manual mouse drag-to-pan + wheel-to-zoom state
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStateRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    lastX: number;
+    lastY: number;
+    totalDist: number;
+  }>({ active: false, pointerId: -1, lastX: 0, lastY: 0, totalDist: 0 });
+  const suppressClickRef = useRef(false);
+
   const applyTransform = (pose: CameraPose, vpW: number, vpH: number) => {
     const el = worldRef.current;
     if (!el) return;
@@ -354,11 +365,102 @@ export function MindMapCanvas({
   const [mapThumbMissing, setMapThumbMissing] = useState(false);
   const [galleryThumbMissing, setGalleryThumbMissing] = useState(false);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    dragStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      totalDist: 0,
+    };
+    suppressClickRef.current = false;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - drag.lastX;
+    const dy = e.clientY - drag.lastY;
+    drag.lastX = e.clientX;
+    drag.lastY = e.clientY;
+    drag.totalDist += Math.hypot(dx, dy);
+
+    if (drag.totalDist > 5) {
+      if (!isDragging) {
+        setIsDragging(true);
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      suppressClickRef.current = true;
+
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+
+      const cur = currentPoseRef.current;
+      cur.x -= dx / cur.scale;
+      cur.y -= dy / cur.scale;
+      targetPoseRef.current = { ...cur };
+      applyTransform(cur, viewport.w, viewport.h);
+    }
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag.active || drag.pointerId !== e.pointerId) return;
+    drag.active = false;
+    if (isDragging) {
+      setIsDragging(false);
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    }
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!visible) return;
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+
+    const cur = currentPoseRef.current;
+    const zoomFactor = Math.exp(-e.deltaY * 0.0012);
+    const nextScale = Math.max(0.32, Math.min(3.2, cur.scale * zoomFactor));
+
+    // Zoom toward the cursor position
+    const worldXAtCursor = (e.clientX - viewport.w / 2) / cur.scale + cur.x;
+    const worldYAtCursor = (e.clientY - viewport.h / 2) / cur.scale + cur.y;
+
+    cur.x = worldXAtCursor - (e.clientX - viewport.w / 2) / nextScale;
+    cur.y = worldYAtCursor - (e.clientY - viewport.h / 2) / nextScale;
+    cur.scale = nextScale;
+
+    targetPoseRef.current = { ...cur };
+    applyTransform(cur, viewport.w, viewport.h);
+  };
+
   return (
     <div
-      className={`mindmap-viewport ${visible ? '' : 'mindmap-viewport--hidden'}`}
+      className={`mindmap-viewport ${visible ? '' : 'mindmap-viewport--hidden'} ${isDragging ? 'mindmap-viewport--dragging' : ''}`}
       aria-hidden={!visible}
       data-active-destination={activeCurveballId ?? activeDestination}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
+      onClickCapture={handleClickCapture}
+      onWheel={handleWheel}
     >
       <div
         ref={worldRef}

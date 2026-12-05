@@ -97,7 +97,9 @@ export function PresentationHud({
       {/* On-screen controls derived from the single destination registry */}
       <div className="hud-bottom-right">
         <nav className="hud-nav-bar" aria-label="Presentation destinations">
-          {DESTINATIONS.filter((d) => d.id !== 'back-to-map' || activeView === 'gallery').map(
+          {DESTINATIONS.filter(
+            (d) => d.id !== 'curveball' && (d.id !== 'back-to-map' || activeView === 'gallery'),
+          ).map(
             (dest) => {
               const isActive = dest.id === activeDestination;
               return (
@@ -108,7 +110,7 @@ export function PresentationHud({
                   onClick={() => onNavigate(dest.id, 'click')}
                   title={`Say "${dest.canonicalCue}"${dest.shortcutKey ? ` (Key ${dest.shortcutKey})` : ''}`}
                 >
-                  {dest.canonicalCue}
+                  {dest.id === 'scroll-assets' ? 'Scroll Assets' : dest.canonicalCue}
                 </button>
               );
             },

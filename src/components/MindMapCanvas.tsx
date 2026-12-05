@@ -99,20 +99,20 @@ const CONNECTOR_SPECS: Record<
     activeWidth: number;
   }
 > = {
-  // Centre (518..862, 386..606) -> The Navigation Problem (78..376, 76..321)
+  // Centre (518..862, 386..606) -> An Outdated Presentation Style (74..400, 66..340)
   // Smooth horizontal-to-horizontal S-curve ribbon (C1 tangent at both edges)
   'overview->navigation': {
-    d: 'M 518 424 C 446 424, 448 258, 376 258',
+    d: 'M 518 424 C 458 424, 460 264, 400 264',
     spirals: [
-      { d: 'M 518 411 C 454 411, 456 245, 376 245', width: 1.5, opacity: 0.56 },
-      { d: 'M 518 437 C 438 437, 440 271, 376 271', width: 1.25, opacity: 0.46 },
+      { d: 'M 518 411 C 464 411, 466 251, 400 251', width: 1.5, opacity: 0.56 },
+      { d: 'M 518 437 C 452 437, 454 277, 400 277', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 447, cy: 341, r: 4.5, hollow: true },
-      { cx: 462, cy: 368, r: 2.9, hollow: false },
-      { cx: 432, cy: 314, r: 2.9, hollow: false },
+      { cx: 459, cy: 344, r: 4.5, hollow: true },
+      { cx: 472, cy: 372, r: 2.9, hollow: false },
+      { cx: 446, cy: 316, r: 2.9, hollow: false },
     ],
-    gradCoords: [518, 424, 376, 258],
+    gradCoords: [518, 424, 400, 264],
     color: '#B3543A',
     baseWidth: 3.4,
     activeWidth: 4.8,
@@ -757,6 +757,7 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">Responsiveness</span>
           <h2 className="map-card__title">Why Now?</h2>
           <p className="map-card__body">
+            It would be difficult to manually navigate through a non-linear presentation map. But
             Gemini 4 Live now allows apps to update instructions and tools mid-conversation
             instantly, enabling seamless transitions between presentation sections. The app has
             mapped out exact coordinates within the mind map to navigate to on voice cues—like now:

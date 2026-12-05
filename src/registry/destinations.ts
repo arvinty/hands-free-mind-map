@@ -68,7 +68,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
       'Navigation',
     ],
     shortcutKey: '2',
-    rect: { x: 78, y: 76, width: 298, height: 245 },
+    rect: { x: 74, y: 66, width: 326, height: 274 },
     accentColor: '#B3543A',
   },
   {

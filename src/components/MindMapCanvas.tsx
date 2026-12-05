@@ -12,6 +12,7 @@ import type { NavigationSource, RouteId, VoiceCommandRecord } from '../state/use
 import type { CurveballBranch } from '../types/curveball';
 import { CurveballVisualCard } from './CurveballVisualCard';
 import {
+  AchieveArtAccent,
   BranchCornerFiligree,
   CurveballArtAccent,
   HowItWorksArtAccent,
@@ -97,56 +98,56 @@ const CONNECTOR_SPECS: Record<
     activeWidth: number;
   }
 > = {
-  // Centre (518..862, 386..606) -> The Navigation Problem (78..376, 76..321)
+  // Centre (518..862, 386..606) -> The Navigation Problem (64..362, 76..321)
   // Smooth horizontal-to-horizontal S-curve ribbon (C1 tangent at both edges)
   'overview->navigation': {
-    d: 'M 518 424 C 446 424, 448 258, 376 258',
+    d: 'M 518 424 C 440 424, 442 258, 362 258',
     spirals: [
-      { d: 'M 518 411 C 454 411, 456 245, 376 245', width: 1.5, opacity: 0.56 },
-      { d: 'M 518 437 C 438 437, 440 271, 376 271', width: 1.25, opacity: 0.46 },
+      { d: 'M 518 411 C 448 411, 450 245, 362 245', width: 1.5, opacity: 0.56 },
+      { d: 'M 518 437 C 432 437, 434 271, 362 271', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 447, cy: 341, r: 4.5, hollow: true },
-      { cx: 462, cy: 368, r: 2.9, hollow: false },
-      { cx: 432, cy: 314, r: 2.9, hollow: false },
+      { cx: 440, cy: 341, r: 4.5, hollow: true },
+      { cx: 455, cy: 368, r: 2.9, hollow: false },
+      { cx: 425, cy: 314, r: 2.9, hollow: false },
     ],
-    gradCoords: [518, 424, 376, 258],
+    gradCoords: [518, 424, 362, 258],
     color: '#B3543A',
     baseWidth: 3.4,
     activeWidth: 4.8,
   },
-  // Centre (518..862, 386..606) -> Why Now (742..1102, 58..292)
+  // Centre (518..862, 386..606) -> Why Now (758..1118, 58..292)
   // Smooth vertical-to-vertical S-curve ribbon
   'overview->why-now': {
-    d: 'M 786 386 C 786 336, 858 342, 858 292',
+    d: 'M 792 386 C 792 336, 868 342, 868 292',
     spirals: [
-      { d: 'M 773 386 C 773 328, 845 334, 845 292', width: 1.5, opacity: 0.56 },
-      { d: 'M 799 386 C 799 344, 871 350, 871 292', width: 1.25, opacity: 0.46 },
+      { d: 'M 779 386 C 779 328, 855 334, 855 292', width: 1.5, opacity: 0.56 },
+      { d: 'M 805 386 C 805 344, 881 350, 881 292', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 822, cy: 339, r: 4.5, hollow: true },
-      { cx: 798, cy: 346, r: 2.9, hollow: false },
-      { cx: 846, cy: 332, r: 2.9, hollow: false },
+      { cx: 830, cy: 339, r: 4.5, hollow: true },
+      { cx: 806, cy: 346, r: 2.9, hollow: false },
+      { cx: 854, cy: 332, r: 2.9, hollow: false },
     ],
-    gradCoords: [786, 386, 858, 292],
+    gradCoords: [792, 386, 868, 292],
     color: '#69577E',
     baseWidth: 3.4,
     activeWidth: 4.8,
   },
-  // Why Now (742..1102, 58..292) -> How It Works (1036..1300, 404..634)
+  // Why Now (758..1118, 58..292) -> How It Works (1036..1300, 404..634)
   // Smooth vertical-to-vertical S-curve offshoot ribbon
   'why-now->how-it-works': {
-    d: 'M 1046 292 C 1046 352, 1152 344, 1152 404',
+    d: 'M 1054 292 C 1054 352, 1152 344, 1152 404',
     spirals: [
-      { d: 'M 1034 292 C 1034 360, 1140 352, 1140 404', width: 1.4, opacity: 0.54 },
-      { d: 'M 1058 292 C 1058 344, 1164 336, 1164 404', width: 1.15, opacity: 0.44 },
+      { d: 'M 1042 292 C 1042 360, 1140 352, 1140 404', width: 1.4, opacity: 0.54 },
+      { d: 'M 1066 292 C 1066 344, 1164 336, 1164 404', width: 1.15, opacity: 0.44 },
     ],
     beads: [
-      { cx: 1099, cy: 348, r: 4.2, hollow: true },
-      { cx: 1072, cy: 339, r: 2.7, hollow: false },
-      { cx: 1126, cy: 357, r: 2.7, hollow: false },
+      { cx: 1103, cy: 348, r: 4.2, hollow: true },
+      { cx: 1077, cy: 339, r: 2.7, hollow: false },
+      { cx: 1129, cy: 357, r: 2.7, hollow: false },
     ],
-    gradCoords: [1046, 292, 1152, 404],
+    gradCoords: [1054, 292, 1152, 404],
     color: '#69577E',
     baseWidth: 3.0,
     activeWidth: 4.2,
@@ -168,6 +169,24 @@ const CONNECTOR_SPECS: Record<
     color: '#9E622B',
     baseWidth: 3.2,
     activeWidth: 4.6,
+  },
+  // Centre (518..862, 386..606) -> What this achieve? (432..688, 60..284)
+  // Smooth vertical-to-vertical S-curve ribbon in deep sage-emerald
+  'overview->what-this-achieves': {
+    d: 'M 608 386 C 608 334, 560 336, 560 284',
+    spirals: [
+      { d: 'M 595 386 C 595 328, 547 330, 547 284', width: 1.45, opacity: 0.56 },
+      { d: 'M 621 386 C 621 340, 573 342, 573 284', width: 1.2, opacity: 0.46 },
+    ],
+    beads: [
+      { cx: 584, cy: 335, r: 4.3, hollow: true },
+      { cx: 598, cy: 350, r: 2.8, hollow: false },
+      { cx: 570, cy: 320, r: 2.8, hollow: false },
+    ],
+    gradCoords: [608, 386, 560, 284],
+    color: '#2B5B4E',
+    baseWidth: 3.3,
+    activeWidth: 4.7,
   },
 };
 
@@ -329,6 +348,7 @@ export function MindMapCanvas({
   const whyRect = DESTINATION_BY_ID['why-now'].rect!;
   const howRect = DESTINATION_BY_ID['how-it-works'].rect!;
   const curveballRect = DESTINATION_BY_ID['curveball'].rect!;
+  const achieveRect = DESTINATION_BY_ID['what-this-achieves'].rect!;
 
   const isFocused = activeDestination !== 'overview' || activeCurveballId !== null;
   const [mapThumbMissing, setMapThumbMissing] = useState(false);
@@ -678,8 +698,8 @@ export function MindMapCanvas({
             <div className="gallery-entry-thumb">
               {!galleryThumbMissing ? (
                 <img
-                  src="/images/gallery-opening-thumb.png"
-                  alt="3D game asset showcase with animated models on plinths"
+                  src="/images/new-assets-thumb.jpg"
+                  alt="3D game asset showcase featuring Mecha Bot, Stylized Fox, and Combat Trooper in their worlds"
                   onError={() => setGalleryThumbMissing(true)}
                 />
               ) : (
@@ -735,6 +755,40 @@ export function MindMapCanvas({
             <span className="curveball-voice-cue__phrase">
               “Gemini, looks like we just got a question we did not expect, …”
             </span>
+          </div>
+        </section>
+
+        {/* 6. Final Section: What this achieve? */}
+        <section
+          role="button"
+          tabIndex={0}
+          aria-label="What this achieve?"
+          className={`map-card map-card--achieve ${activeDestination === 'what-this-achieves' ? 'map-card--active' : ''}`}
+          style={{
+            left: achieveRect.x,
+            top: achieveRect.y,
+            width: achieveRect.width,
+            height: achieveRect.height,
+          }}
+          onClick={() => onNavigate('what-this-achieves', 'click')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onNavigate('what-this-achieves', 'keyboard');
+            }
+          }}
+        >
+          <AchieveArtAccent />
+          <span className="map-card__eyebrow">05 · The Takeaway</span>
+          <h2 className="map-card__title">What this achieve?</h2>
+          <p className="map-card__body">
+            Presentations that move at the speed of conversation—hands-free navigation, interactive
+            3D showcases, and live AI answers without ever touching a clicker.
+          </p>
+          <div className="achieve-pills">
+            <span className="achieve-pill">Stay in flow</span>
+            <span className="achieve-pill">Live 3D control</span>
+            <span className="achieve-pill">Instant Q&amp;A</span>
           </div>
         </section>
 

@@ -4,12 +4,14 @@ export type MapDestinationId =
   | 'navigation'
   | 'why-now'
   | 'how-it-works'
-  | 'curveball';
+  | 'curveball'
+  | 'what-this-achieves';
 export type GalleryDestinationId =
   | 'artist-gallery'
-  | 'glass-sculpture'
-  | 'ceramic-vessel'
-  | 'mechanical-core';
+  | 'scroll-assets'
+  | 'mecha-bot'
+  | 'wild-fox'
+  | 'combat-trooper';
 export type ActionDestinationId = 'back-to-map';
 
 export type DestinationId = MapDestinationId | GalleryDestinationId | ActionDestinationId;
@@ -76,7 +78,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'The Navigation Problem',
     aliases: ['Navigation Problem', 'Problem', 'Navigation'],
     shortcutKey: '2',
-    rect: { x: 78, y: 76, width: 298, height: 245 },
+    rect: { x: 64, y: 76, width: 298, height: 245 },
     accentColor: '#B3543A',
   },
   {
@@ -86,15 +88,17 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'Why Now?',
     aliases: ['Why Now', 'Gemini 4 Live'],
     shortcutKey: '3',
-    rect: { x: 742, y: 58, width: 360, height: 234 },
+    rect: { x: 758, y: 58, width: 360, height: 234 },
     accentColor: '#69577E',
   },
   {
     id: 'how-it-works',
     kind: 'map',
-    canonicalCue: 'How It Works',
-    visibleHeading: 'How It Works',
+    canonicalCue: 'As a Game Asset Designer',
+    visibleHeading: 'As a Game Asset Designer',
     aliases: [
+      'Game Asset Designer',
+      'How It Works',
       'Workflow',
       'Architecture',
       'Imagine you are a game asset designer presenting on your latest creations',
@@ -115,43 +119,79 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     accentColor: '#9E622B',
   },
   {
+    id: 'what-this-achieves',
+    kind: 'map',
+    canonicalCue: 'What this achieve?',
+    visibleHeading: 'What this achieve?',
+    aliases: ['What does this achieve', 'What this achieves', 'Impact', 'Takeaway', 'Summary'],
+    rect: { x: 432, y: 60, width: 256, height: 224 },
+    accentColor: '#2B5B4E',
+  },
+  {
     id: 'artist-gallery',
     kind: 'gallery',
-    canonicalCue: 'Artist Gallery',
-    visibleHeading: 'Artist Gallery',
-    aliases: ['Gallery', '3D Gallery', 'Portfolio', '3D Artist Gallery'],
+    canonicalCue: "New Assets I've Made",
+    visibleHeading: "New Assets I've Made",
+    aliases: [
+      'New Assets',
+      'My New Assets',
+      '3D Assets',
+      'Artist Gallery',
+      'Gallery',
+      '3D Gallery',
+      'Portfolio',
+    ],
     shortcutKey: '6',
-    camera: { position: [0, 4.6, 12], target: [0, 1.4, 0] },
+    camera: { position: [0, 6.0, 13.8], target: [0, 1.5, 0] },
     accentColor: '#69577E',
   },
   {
-    id: 'glass-sculpture',
+    id: 'scroll-assets',
     kind: 'gallery',
-    canonicalCue: 'Glass Sculpture',
-    visibleHeading: 'Glass Sculpture',
-    aliases: ['Glass', 'Sculpture', 'Glass Ribbon'],
+    canonicalCue: "Scroll through the new assets I've made",
+    visibleHeading: "Scrolling New Assets",
+    aliases: [
+      'Scroll through the new assets',
+      'Scroll through the new asserts I\'ve made',
+      'Scroll through my assets',
+      'Scroll through the assets',
+      'Scroll assets',
+      'Circle through the assets',
+      'Cycle through the assets',
+      'Tour the assets',
+    ],
+    shortcutKey: 's',
+    camera: { position: [0, 2.55, 9.8], target: [0, 1.85, 4.6] },
+    accentColor: '#69577E',
+  },
+  {
+    id: 'mecha-bot',
+    kind: 'gallery',
+    canonicalCue: 'Mecha Bot',
+    visibleHeading: 'Mecha Bot',
+    aliases: ['Robot', 'Mecha', 'Bot', 'Expressive Robot'],
     shortcutKey: '7',
-    camera: { position: [-5, 2.6, 5.5], target: [-5, 1.6, 0] },
+    camera: { position: [-5, 2.65, 5.4], target: [-5, 1.9, 0] },
     accentColor: '#4A7C8C',
   },
   {
-    id: 'ceramic-vessel',
+    id: 'wild-fox',
     kind: 'gallery',
-    canonicalCue: 'Ceramic Vessel',
-    visibleHeading: 'Ceramic Vessel',
-    aliases: ['Ceramic', 'Vessel', 'Vase'],
+    canonicalCue: 'Stylized Fox',
+    visibleHeading: 'Stylized Fox',
+    aliases: ['Fox', 'Wild Fox', 'Creature'],
     shortcutKey: '8',
-    camera: { position: [0, 2.5, 5.4], target: [0, 1.6, 0] },
+    camera: { position: [0, 2.35, 5.2], target: [0, 1.65, 0] },
     accentColor: '#B3543A',
   },
   {
-    id: 'mechanical-core',
+    id: 'combat-trooper',
     kind: 'gallery',
-    canonicalCue: 'Mechanical Core',
-    visibleHeading: 'Mechanical Core',
-    aliases: ['Mechanical', 'Core', 'Rings'],
+    canonicalCue: 'Combat Trooper',
+    visibleHeading: 'Combat Trooper',
+    aliases: ['Trooper', 'Soldier', 'Combat Soldier', 'Character'],
     shortcutKey: '9',
-    camera: { position: [5, 2.7, 5.5], target: [5, 1.6, 0] },
+    camera: { position: [5, 2.7, 5.4], target: [5, 1.95, 0] },
     accentColor: '#8B6D3B',
   },
   {

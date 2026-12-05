@@ -106,6 +106,23 @@ export function CurveballArtAccent() {
   );
 }
 
+export function AchieveArtAccent() {
+  return (
+    <svg
+      className="node-spiral-overlay"
+      viewBox="0 0 256 224"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <g fill="none" stroke="#2B5B4E" strokeWidth="0.95" strokeLinecap="round">
+        <circle cx="222" cy="30" r="12" strokeOpacity="0.22" />
+        <circle cx="222" cy="30" r="18" strokeOpacity="0.14" strokeDasharray="2 2.5" />
+        <path d="M 216 30 L 220 34 L 229 25" strokeWidth="1.35" strokeOpacity="0.45" />
+      </g>
+    </svg>
+  );
+}
+
 export function BranchCornerFiligree() {
   return (
     <svg

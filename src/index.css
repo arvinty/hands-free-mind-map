@@ -1066,6 +1066,50 @@ button:focus-visible,
   color: var(--ink-primary);
 }
 
+/* Final section: What this achieve? */
+.map-card--achieve {
+  border-top: 3px solid #2b5b4e;
+  padding: 14px 16px;
+}
+
+.map-card--achieve .map-card__eyebrow {
+  color: #2b5b4e;
+}
+
+.map-card--achieve .map-card__title {
+  font-size: 21px;
+  color: #162b25;
+}
+
+.map-card--achieve .map-card__body {
+  font-size: 10.8px;
+  line-height: 1.44;
+}
+
+.map-card--active.map-card--achieve {
+  border-color: rgba(43, 91, 78, 0.55);
+  border-top-color: #2b5b4e;
+  box-shadow: 0 10px 28px rgba(43, 91, 78, 0.14);
+}
+
+.achieve-pills {
+  margin-top: auto;
+  padding-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.achieve-pill {
+  font-size: 8.8px;
+  font-weight: 600;
+  color: #1e3a32;
+  background: rgba(43, 91, 78, 0.1);
+  border: 1px solid rgba(43, 91, 78, 0.2);
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
 /* Curveball card & dynamic sub-agent branch cards */
 .map-card--curveball {
   border-top: 3px solid #9e622b;

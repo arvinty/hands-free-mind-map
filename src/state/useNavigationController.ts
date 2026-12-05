@@ -16,7 +16,8 @@ export type RouteId =
   | 'overview->navigation'
   | 'overview->why-now'
   | 'why-now->how-it-works'
-  | 'overview->curveball';
+  | 'overview->curveball'
+  | 'overview->what-this-achieves';
 
 export interface VoiceCommandRecord {
   spokenCue: string;
@@ -50,6 +51,8 @@ function resolveRouteForMapDestination(dest: MapDestinationId): RouteId | null {
       return 'why-now->how-it-works';
     case 'curveball':
       return 'overview->curveball';
+    case 'what-this-achieves':
+      return 'overview->what-this-achieves';
     case 'overview':
     default:
       return null;

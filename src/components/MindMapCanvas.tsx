@@ -548,9 +548,9 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">01 · The Problem</span>
           <h2 className="map-card__title">The Navigation Problem</h2>
           <p className="map-card__body">
-            Work PowerPoint decks have always been clunky, locking you into a rigid slide-by-slide
-            flow. When a conversation jumps ahead or circles back, you’re stuck clicking through
-            slides while trying to keep talking.
+            Using PowerPoint decks for work presentations have always been clunky, locking you into
+            a rigid slide-by-slide flow. When a conversation jumps ahead or circles back, you’re
+            stuck clicking through slides while trying to keep talking.
           </p>
           <div className="problem-thumb-wrap">
             <div className="problem-thumb-frame">
@@ -632,11 +632,11 @@ export function MindMapCanvas({
           </div>
         </section>
 
-        {/* 4. How It Works */}
+        {/* 4. As a Game Asset Designer */}
         <section
           role="button"
           tabIndex={0}
-          aria-label="How It Works"
+          aria-label="As a Game Asset Designer"
           className={`map-card map-card--how-it-works ${activeDestination === 'how-it-works' ? 'map-card--active' : ''}`}
           style={{
             left: howRect.x,
@@ -653,19 +653,11 @@ export function MindMapCanvas({
           }}
         >
           <HowItWorksArtAccent />
-          <span className="map-card__eyebrow">03 · Workflow</span>
-          <h2 className="map-card__title">How It Works</h2>
+          <span className="map-card__eyebrow">03 · 3D Showcase</span>
+          <h2 className="map-card__title">As a Game Asset Designer</h2>
           <p className="map-card__body">
-            Say a title. Gemini selects the destination. The app moves the camera.
+            Easily navigate through your 3D assets.
           </p>
-
-          <div className="workflow-steps" aria-label="Three-step workflow">
-            <span className="workflow-step-pill">1. Speak</span>
-            <span aria-hidden="true">→</span>
-            <span className="workflow-step-pill">2. Resolve</span>
-            <span aria-hidden="true">→</span>
-            <span className="workflow-step-pill">3. Move</span>
-          </div>
 
           <button
             type="button"
@@ -679,7 +671,7 @@ export function MindMapCanvas({
               {!galleryThumbMissing ? (
                 <img
                   src="/images/gallery-opening-thumb.png"
-                  alt="3D Artist Gallery opening view with three sculptures on plinths"
+                  alt="3D game asset showcase with animated models on plinths"
                   onError={() => setGalleryThumbMissing(true)}
                 />
               ) : (
@@ -689,8 +681,8 @@ export function MindMapCanvas({
               )}
             </div>
             <div className="gallery-entry-meta">
-              <span className="gallery-entry-label">Artist Gallery</span>
-              <span className="gallery-entry-cue">Say “Artist Gallery” anytime</span>
+              <span className="gallery-entry-label">New Assets I&apos;ve Made</span>
+              <span className="gallery-entry-cue">Say “New Assets I&apos;ve Made” anytime</span>
             </div>
           </button>
         </section>

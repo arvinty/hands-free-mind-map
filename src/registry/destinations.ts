@@ -41,7 +41,7 @@ export interface DestinationDefinition {
 }
 
 export const WORLD_WIDTH = 1380;
-export const WORLD_HEIGHT = 940;
+export const WORLD_HEIGHT = 870;
 export const GALLERY_FOV = 42;
 
 export const DESTINATIONS: readonly DestinationDefinition[] = [
@@ -52,7 +52,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'On Cue',
     aliases: ['Hands-Free Mind Map', 'Center', 'Title', 'Start', 'Home'],
     shortcutKey: '0',
-    rect: { x: 518, y: 386, width: 344, height: 220 },
+    rect: { x: 518, y: 392, width: 344, height: 196 },
     accentColor: '#1E3A32',
   },
   {
@@ -68,7 +68,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
       'Navigation',
     ],
     shortcutKey: '2',
-    rect: { x: 74, y: 66, width: 326, height: 274 },
+    rect: { x: 74, y: 68, width: 332, height: 226 },
     accentColor: '#B3543A',
   },
   {
@@ -78,7 +78,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'Why Now?',
     aliases: ['Why Now', 'Gemini 4 Live'],
     shortcutKey: '3',
-    rect: { x: 742, y: 58, width: 360, height: 234 },
+    rect: { x: 742, y: 58, width: 360, height: 244 },
     accentColor: '#69577E',
   },
   {
@@ -95,7 +95,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
       'game asset designer presenting on your latest creations',
     ],
     shortcutKey: '4',
-    rect: { x: 1036, y: 404, width: 264, height: 230 },
+    rect: { x: 1036, y: 396, width: 270, height: 190 },
     accentColor: '#69577E',
   },
   {
@@ -104,7 +104,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     canonicalCue: 'Curveball',
     visibleHeading: 'Curveball',
     aliases: ['Curveball Questions', 'Q&A', 'Sub-agents', 'Dynamic Branch'],
-    rect: { x: 74, y: 416, width: 278, height: 214 },
+    rect: { x: 544, y: 676, width: 292, height: 144 },
     accentColor: '#9E622B',
   },
   {
@@ -189,7 +189,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'What does this achieve?',
     aliases: ['What this achieve?', 'What this achieves', 'Impact', 'Takeaway', 'Summary'],
     shortcutKey: '5',
-    rect: { x: 534, y: 694, width: 312, height: 222 },
+    rect: { x: 74, y: 422, width: 312, height: 184 },
     accentColor: '#2B5B4E',
   },
   {
@@ -205,7 +205,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
       'Zoom out',
     ],
     shortcutKey: '1',
-    rect: { x: 518, y: 386, width: 344, height: 220 },
+    rect: { x: 518, y: 392, width: 344, height: 196 },
     accentColor: '#1E3A32',
   },
 ] as const;

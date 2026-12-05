@@ -29,20 +29,20 @@ export function NavigationArtAccent() {
   return (
     <svg
       className="node-spiral-overlay"
-      viewBox="0 0 298 245"
+      viewBox="0 0 332 226"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <g fill="none" stroke="#B3543A" strokeWidth="0.95">
-        <circle cx="264" cy="32" r="13" strokeOpacity="0.22" />
-        <circle cx="264" cy="32" r="6.5" strokeOpacity="0.32" strokeDasharray="1.8 2.2" />
-        <path d="M 264 15 L 264 49 M 247 32 L 281 32" strokeOpacity="0.2" />
+      <g fill="none" stroke="#B3543A" strokeWidth="0.9">
+        <circle cx="308" cy="21" r="9.5" strokeOpacity="0.24" />
+        <circle cx="308" cy="21" r="4.8" strokeOpacity="0.34" strokeDasharray="1.6 2" />
+        <path d="M 308 8 L 308 34 M 295 21 L 321 21" strokeOpacity="0.2" />
         <path
-          d="M 264 22 L 266.8 29.2 L 274 32 L 266.8 34.8 L 264 42 L 261.2 34.8 L 254 32 L 261.2 29.2 Z"
+          d="M 308 13.5 L 310 19 L 315.5 21 L 310 23 L 308 28.5 L 306 23 L 300.5 21 L 306 19 Z"
           strokeOpacity="0.32"
         />
       </g>
-      <circle cx="264" cy="32" r="1.7" fill="#B3543A" fillOpacity="0.42" />
+      <circle cx="308" cy="21" r="1.5" fill="#B3543A" fillOpacity="0.44" />
     </svg>
   );
 }
@@ -69,18 +69,18 @@ export function HowItWorksArtAccent() {
   return (
     <svg
       className="node-spiral-overlay"
-      viewBox="0 0 264 230"
+      viewBox="0 0 270 190"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <g fill="none" stroke="#69577E" strokeWidth="0.95">
-        <path d="M 206 36 C 216 19, 232 19, 244 25" strokeOpacity="0.32" />
-        <circle cx="206" cy="36" r="2.6" strokeOpacity="0.38" />
-        <circle cx="225" cy="22" r="3.1" strokeOpacity="0.44" />
-        <circle cx="244" cy="25" r="3.8" strokeOpacity="0.28" strokeDasharray="1.8 2" />
+      <g fill="none" stroke="#69577E" strokeWidth="0.9">
+        <path d="M 216 24 C 225 11, 240 11, 252 17" strokeOpacity="0.32" />
+        <circle cx="216" cy="24" r="2.3" strokeOpacity="0.38" />
+        <circle cx="234" cy="14" r="2.8" strokeOpacity="0.44" />
+        <circle cx="252" cy="17" r="3.4" strokeOpacity="0.28" strokeDasharray="1.8 2" />
       </g>
-      <circle cx="225" cy="22" r="1.3" fill="#69577E" fillOpacity="0.46" />
-      <circle cx="244" cy="25" r="1.7" fill="#69577E" fillOpacity="0.48" />
+      <circle cx="234" cy="14" r="1.2" fill="#69577E" fillOpacity="0.46" />
+      <circle cx="252" cy="17" r="1.5" fill="#69577E" fillOpacity="0.48" />
     </svg>
   );
 }
@@ -89,16 +89,16 @@ export function CurveballArtAccent() {
   return (
     <svg
       className="node-spiral-overlay"
-      viewBox="0 0 278 214"
+      viewBox="0 0 292 144"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <g fill="none" stroke="#9E622B" strokeWidth="0.9" strokeLinecap="round">
-        <path d="M 248 36 L 248 58 M 237 47 L 259 47" strokeOpacity="0.26" />
-        <path d="M 240 39 L 256 55 M 256 39 L 240 55" strokeOpacity="0.18" />
+        <path d="M 262 40 L 262 60 M 252 50 L 272 50" strokeOpacity="0.26" />
+        <path d="M 255 43 L 269 57 M 269 43 L 255 57" strokeOpacity="0.18" />
       </g>
       <path
-        d="M 248 42 L 250 45 L 253 47 L 250 49 L 248 52 L 246 49 L 243 47 L 246 45 Z"
+        d="M 262 45 L 264 48 L 267 50 L 264 52 L 262 55 L 260 52 L 257 50 L 260 48 Z"
         fill="#9E622B"
         fillOpacity="0.36"
       />
@@ -110,14 +110,14 @@ export function AchieveArtAccent() {
   return (
     <svg
       className="node-spiral-overlay"
-      viewBox="0 0 256 224"
+      viewBox="0 0 312 184"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       <g fill="none" stroke="#2B5B4E" strokeWidth="0.95" strokeLinecap="round">
-        <circle cx="222" cy="30" r="12" strokeOpacity="0.22" />
-        <circle cx="222" cy="30" r="18" strokeOpacity="0.14" strokeDasharray="2 2.5" />
-        <path d="M 216 30 L 220 34 L 229 25" strokeWidth="1.35" strokeOpacity="0.45" />
+        <circle cx="282" cy="24" r="10.5" strokeOpacity="0.22" />
+        <circle cx="282" cy="24" r="16" strokeOpacity="0.14" strokeDasharray="2 2.5" />
+        <path d="M 277 24 L 280.5 27.5 L 288 19.5" strokeWidth="1.3" strokeOpacity="0.45" />
       </g>
     </svg>
   );

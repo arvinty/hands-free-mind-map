@@ -99,92 +99,92 @@ const CONNECTOR_SPECS: Record<
     activeWidth: number;
   }
 > = {
-  // Centre (518..862, 386..606) -> An Outdated Presentation Style (74..400, 66..340)
+  // Centre (518..862, 392..588) -> An Outdated Presentation Style (74..406, 68..294)
   // Smooth horizontal-to-horizontal S-curve ribbon (C1 tangent at both edges)
   'overview->navigation': {
-    d: 'M 518 424 C 458 424, 460 264, 400 264',
+    d: 'M 518 426 C 460 426, 462 246, 406 246',
     spirals: [
-      { d: 'M 518 411 C 464 411, 466 251, 400 251', width: 1.5, opacity: 0.56 },
-      { d: 'M 518 437 C 452 437, 454 277, 400 277', width: 1.25, opacity: 0.46 },
+      { d: 'M 518 413 C 466 413, 468 233, 406 233', width: 1.5, opacity: 0.56 },
+      { d: 'M 518 439 C 454 439, 456 259, 406 259', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 459, cy: 344, r: 4.5, hollow: true },
-      { cx: 472, cy: 372, r: 2.9, hollow: false },
-      { cx: 446, cy: 316, r: 2.9, hollow: false },
+      { cx: 462, cy: 336, r: 4.5, hollow: true },
+      { cx: 475, cy: 366, r: 2.9, hollow: false },
+      { cx: 449, cy: 306, r: 2.9, hollow: false },
     ],
-    gradCoords: [518, 424, 400, 264],
+    gradCoords: [518, 426, 406, 246],
     color: '#B3543A',
     baseWidth: 3.4,
     activeWidth: 4.8,
   },
-  // Centre (518..862, 386..606) -> Why Now (742..1102, 58..292)
+  // Centre (518..862, 392..588) -> Why Now (742..1102, 58..302)
   // Smooth vertical-to-vertical S-curve ribbon
   'overview->why-now': {
-    d: 'M 786 386 C 786 336, 858 342, 858 292',
+    d: 'M 786 392 C 786 344, 858 350, 858 302',
     spirals: [
-      { d: 'M 773 386 C 773 328, 845 334, 845 292', width: 1.5, opacity: 0.56 },
-      { d: 'M 799 386 C 799 344, 871 350, 871 292', width: 1.25, opacity: 0.46 },
+      { d: 'M 773 392 C 773 336, 845 342, 845 302', width: 1.5, opacity: 0.56 },
+      { d: 'M 799 392 C 799 352, 871 358, 871 302', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 822, cy: 339, r: 4.5, hollow: true },
-      { cx: 798, cy: 346, r: 2.9, hollow: false },
-      { cx: 846, cy: 332, r: 2.9, hollow: false },
+      { cx: 822, cy: 347, r: 4.5, hollow: true },
+      { cx: 798, cy: 354, r: 2.9, hollow: false },
+      { cx: 846, cy: 340, r: 2.9, hollow: false },
     ],
-    gradCoords: [786, 386, 858, 292],
+    gradCoords: [786, 392, 858, 302],
     color: '#69577E',
     baseWidth: 3.4,
     activeWidth: 4.8,
   },
-  // Why Now (742..1102, 58..292) -> How It Works (1036..1300, 404..634)
+  // Why Now (742..1102, 58..302) -> As a Game Asset Designer (1036..1306, 396..586)
   // Smooth vertical-to-vertical S-curve offshoot ribbon
   'why-now->how-it-works': {
-    d: 'M 1046 292 C 1046 352, 1152 344, 1152 404',
+    d: 'M 1046 302 C 1046 354, 1152 344, 1152 396',
     spirals: [
-      { d: 'M 1034 292 C 1034 360, 1140 352, 1140 404', width: 1.4, opacity: 0.54 },
-      { d: 'M 1058 292 C 1058 344, 1164 336, 1164 404', width: 1.15, opacity: 0.44 },
+      { d: 'M 1034 302 C 1034 362, 1140 352, 1140 396', width: 1.4, opacity: 0.54 },
+      { d: 'M 1058 302 C 1058 346, 1164 336, 1164 396', width: 1.15, opacity: 0.44 },
     ],
     beads: [
-      { cx: 1099, cy: 348, r: 4.2, hollow: true },
-      { cx: 1072, cy: 339, r: 2.7, hollow: false },
-      { cx: 1126, cy: 357, r: 2.7, hollow: false },
+      { cx: 1099, cy: 349, r: 4.2, hollow: true },
+      { cx: 1072, cy: 340, r: 2.7, hollow: false },
+      { cx: 1126, cy: 358, r: 2.7, hollow: false },
     ],
-    gradCoords: [1046, 292, 1152, 404],
+    gradCoords: [1046, 302, 1152, 396],
     color: '#69577E',
     baseWidth: 3.0,
     activeWidth: 4.2,
   },
-  // As a Game Asset Designer (1036..1300, 404..634) -> Curveball (544..836, 694..908)
+  // As a Game Asset Designer (1036..1306, 396..586) -> Curveball (544..836, 676..820)
   // Smooth sweeping vertical-to-horizontal ribbon
   'how-it-works->curveball': {
-    d: 'M 1124 634 C 1124 764, 960 801, 836 801',
+    d: 'M 1124 586 C 1124 714, 960 748, 836 748',
     spirals: [
-      { d: 'M 1138 634 C 1138 776, 968 814, 836 814', width: 1.45, opacity: 0.56 },
-      { d: 'M 1110 634 C 1110 752, 952 788, 836 788', width: 1.2, opacity: 0.46 },
+      { d: 'M 1138 586 C 1138 726, 968 761, 836 761', width: 1.45, opacity: 0.56 },
+      { d: 'M 1110 586 C 1110 702, 952 735, 836 735', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 1026, cy: 766, r: 4.3, hollow: true },
-      { cx: 1054, cy: 746, r: 2.8, hollow: false },
-      { cx: 994, cy: 782, r: 2.8, hollow: false },
+      { cx: 1026, cy: 716, r: 4.3, hollow: true },
+      { cx: 1054, cy: 696, r: 2.8, hollow: false },
+      { cx: 994, cy: 732, r: 2.8, hollow: false },
     ],
-    gradCoords: [1124, 634, 836, 801],
+    gradCoords: [1124, 586, 836, 748],
     color: '#9E622B',
     baseWidth: 3.3,
     activeWidth: 4.7,
   },
-  // Curveball (544..836, 694..908) -> What does this achieve? (74..386, 416..638)
+  // Curveball (544..836, 676..820) -> What does this achieve? (74..386, 422..606)
   // Smooth sweeping horizontal-to-vertical ribbon through the open lower-left canvas
   'curveball->what-this-achieves': {
-    d: 'M 544 801 C 370 801, 230 754, 230 638',
+    d: 'M 544 748 C 370 748, 230 708, 230 606',
     spirals: [
-      { d: 'M 544 814 C 362 814, 217 762, 217 638', width: 1.45, opacity: 0.56 },
-      { d: 'M 544 788 C 378 788, 243 746, 243 638', width: 1.2, opacity: 0.46 },
+      { d: 'M 544 761 C 362 761, 217 716, 217 606', width: 1.45, opacity: 0.56 },
+      { d: 'M 544 735 C 378 735, 243 700, 243 606', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 321, cy: 763, r: 4.3, hollow: true },
-      { cx: 354, cy: 781, r: 2.8, hollow: false },
-      { cx: 288, cy: 740, r: 2.8, hollow: false },
+      { cx: 321, cy: 714, r: 4.3, hollow: true },
+      { cx: 354, cy: 732, r: 2.8, hollow: false },
+      { cx: 288, cy: 692, r: 2.8, hollow: false },
     ],
-    gradCoords: [544, 801, 230, 638],
+    gradCoords: [544, 748, 230, 606],
     color: '#2B5B4E',
     baseWidth: 3.3,
     activeWidth: 4.7,
@@ -756,13 +756,17 @@ export function MindMapCanvas({
           <WhyNowArtAccent />
           <span className="map-card__eyebrow">Responsiveness</span>
           <h2 className="map-card__title">Why Now?</h2>
-          <p className="map-card__body">
-            It would be difficult to manually navigate through a non-linear presentation map. But
-            Gemini 4 Live now allows apps to update instructions and tools mid-conversation
-            instantly, enabling seamless transitions between presentation sections. The app has
-            mapped out exact coordinates within the mind map to navigate to on voice cues—like now:
-            “Imagine you are a game asset designer presenting on your latest creations.”
-          </p>
+          <ul className="why-now-bullets">
+            <li>Manually navigating a non-linear presentation map while speaking is tough.</li>
+            <li>
+              Gemini 4 Live updates instructions &amp; tools mid-conversation for seamless
+              transitions.
+            </li>
+            <li>
+              Mapped coordinates trigger on voice cues—like now: “Imagine you are a game asset
+              designer presenting on your latest creations.”
+            </li>
+          </ul>
 
           <div className={`tool-example-box ${lastVoiceCommand ? 'tool-example-box--live' : ''}`}>
             <div className="tool-example-header">

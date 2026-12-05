@@ -87,7 +87,7 @@ button:focus-visible,
   left: 0;
   top: 0;
   width: 1380px;
-  height: 940px;
+  height: 870px;
   transform-origin: 0 0;
   will-change: transform;
 }
@@ -162,7 +162,7 @@ button:focus-visible,
 
 .world-ornament--scroll-bottom-right {
   left: 984px;
-  top: 774px;
+  top: 734px;
   width: 168px;
   height: auto;
   opacity: 0.46;
@@ -180,7 +180,7 @@ button:focus-visible,
   position: absolute;
   inset: 0;
   width: 1380px;
-  height: 940px;
+  height: 870px;
   pointer-events: none;
   overflow: visible;
 }
@@ -385,8 +385,9 @@ button:focus-visible,
 }
 
 .map-card--navigation .map-card__title {
-  font-size: 22px;
+  font-size: 20px;
   color: #2b1f1b;
+  padding-right: 32px;
 }
 
 .map-card--why-now .map-card__title {
@@ -396,8 +397,23 @@ button:focus-visible,
 }
 
 .map-card--why-now .map-card__body {
-  font-size: 10.2px;
-  line-height: 1.38;
+  font-size: 9.7px;
+  line-height: 1.33;
+}
+
+.why-now-bullets {
+  margin: 0 0 6px 0;
+  padding-left: 14px;
+  font-size: 9.8px;
+  line-height: 1.36;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.why-now-bullets li::marker {
+  color: var(--muted-violet);
 }
 
 .map-card--how-it-works .map-card__title {

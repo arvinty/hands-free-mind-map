@@ -171,20 +171,20 @@ const CONNECTOR_SPECS: Record<
     baseWidth: 3.2,
     activeWidth: 4.6,
   },
-  // As a Game Asset Designer (1036..1300, 404..634) -> What does this achieve? (544..836, 694..898)
-  // Smooth sweeping vertical-to-horizontal ribbon connecting section 3 to section 4
-  'how-it-works->what-this-achieves': {
-    d: 'M 1124 634 C 1124 760, 960 796, 836 796',
+  // Curveball (74..352, 416..630) -> What does this achieve? (534..846, 694..916)
+  // Smooth sweeping vertical-to-horizontal ribbon connecting Curveball to What does this achieve?
+  'curveball->what-this-achieves': {
+    d: 'M 276 630 C 276 760, 404 802, 534 802',
     spirals: [
-      { d: 'M 1138 634 C 1138 772, 968 809, 836 809', width: 1.45, opacity: 0.56 },
-      { d: 'M 1110 634 C 1110 748, 952 783, 836 783', width: 1.2, opacity: 0.46 },
+      { d: 'M 290 630 C 290 746, 410 788, 534 788', width: 1.45, opacity: 0.56 },
+      { d: 'M 262 630 C 262 774, 398 816, 534 816', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 1026, cy: 762, r: 4.3, hollow: true },
-      { cx: 1054, cy: 742, r: 2.8, hollow: false },
-      { cx: 994, cy: 778, r: 2.8, hollow: false },
+      { cx: 368, cy: 766, r: 4.4, hollow: true },
+      { cx: 334, cy: 734, r: 2.9, hollow: false },
+      { cx: 416, cy: 794, r: 2.9, hollow: false },
     ],
-    gradCoords: [1124, 634, 836, 796],
+    gradCoords: [276, 630, 534, 802],
     color: '#2B5B4E',
     baseWidth: 3.3,
     activeWidth: 4.7,
@@ -848,8 +848,8 @@ export function MindMapCanvas({
           </div>
           <h2 className="map-card__title">Curveball</h2>
           <p className="map-card__body">
-            Gemini 4 Live streams 16 kHz audio silently; on unexpected questions it delegates to
-            Gemini 4 Hydrogen (thinkingLevel: LOW) + Google Search to branch a cited visual card.
+            When a judge asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
+            sub-agent—with full project data and live web search—to branch a new visual answer.
           </p>
 
           <div className="curveball-voice-cue">

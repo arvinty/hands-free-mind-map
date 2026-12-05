@@ -11,6 +11,14 @@ import {
 import type { NavigationSource, RouteId, VoiceCommandRecord } from '../state/useNavigationController';
 import type { CurveballBranch } from '../types/curveball';
 import { CurveballVisualCard } from './CurveballVisualCard';
+import {
+  BranchCornerFiligree,
+  CurveballArtAccent,
+  HowItWorksArtAccent,
+  NavigationArtAccent,
+  OverviewArtAccent,
+  WhyNowArtAccent,
+} from './NodeArtAccents';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface MindMapCanvasProps {
@@ -73,6 +81,8 @@ const CONNECTOR_SPECS: Record<
   RouteId,
   {
     d: string;
+    start: [number, number];
+    end: [number, number];
     color: string;
     baseWidth: number;
     activeWidth: number;
@@ -81,6 +91,8 @@ const CONNECTOR_SPECS: Record<
   // Centre (Hands-Free Mind Map) -> The Navigation Problem (terracotta)
   'overview->navigation': {
     d: 'M 426 353 C 402 292, 396 250, 368 228',
+    start: [426, 353],
+    end: [368, 228],
     color: '#B3543A',
     baseWidth: 2.8,
     activeWidth: 4.0,
@@ -88,6 +100,8 @@ const CONNECTOR_SPECS: Record<
   // Centre (Hands-Free Mind Map) -> Why Now (muted violet)
   'overview->why-now': {
     d: 'M 622 353 C 656 294, 678 264, 718 288',
+    start: [622, 353],
+    end: [718, 288],
     color: '#69577E',
     baseWidth: 2.8,
     activeWidth: 4.0,
@@ -95,6 +109,8 @@ const CONNECTOR_SPECS: Record<
   // Why Now -> How It Works (smaller offshoot, muted violet)
   'why-now->how-it-works': {
     d: 'M 946 288 C 986 312, 1004 330, 1018 359',
+    start: [946, 288],
+    end: [1018, 359],
     color: '#69577E',
     baseWidth: 2.1,
     activeWidth: 3.2,
@@ -102,6 +118,8 @@ const CONNECTOR_SPECS: Record<
   // Centre (Hands-Free Mind Map) -> Curveball (warm antique ochre)
   'overview->curveball': {
     d: 'M 379 476 C 364 484, 355 486, 342 484',
+    start: [379, 476],
+    end: [342, 484],
     color: '#9E622B',
     baseWidth: 2.6,
     activeWidth: 3.8,
@@ -304,6 +322,24 @@ export function MindMapCanvas({
                     strokeWidth={spec.activeWidth + 1.1}
                   />
                 )}
+                <circle
+                  cx={spec.start[0]}
+                  cy={spec.start[1]}
+                  r={isActive ? 3.4 : 2.6}
+                  fill={spec.color}
+                  fillOpacity={isActive ? 0.9 : 0.5}
+                  stroke="#F6F1E7"
+                  strokeWidth="1.2"
+                />
+                <circle
+                  cx={spec.end[0]}
+                  cy={spec.end[1]}
+                  r={isActive ? 3.4 : 2.6}
+                  fill={spec.color}
+                  fillOpacity={isActive ? 0.9 : 0.5}
+                  stroke="#F6F1E7"
+                  strokeWidth="1.2"
+                />
               </g>
             );
           })}
@@ -356,6 +392,7 @@ export function MindMapCanvas({
             }
           }}
         >
+          <OverviewArtAccent />
           <span className="map-card__eyebrow">Voice-Guided Presentation</span>
           <h1 className="map-card__title">Hands-Free Mind Map</h1>
           <p className="map-card__body">
@@ -383,6 +420,7 @@ export function MindMapCanvas({
             }
           }}
         >
+          <NavigationArtAccent />
           <span className="map-card__eyebrow">01 · The Problem</span>
           <h2 className="map-card__title">The Navigation Problem</h2>
           <p className="map-card__body">
@@ -432,6 +470,7 @@ export function MindMapCanvas({
             }
           }}
         >
+          <WhyNowArtAccent />
           <span className="map-card__eyebrow">02 · Responsiveness</span>
           <h2 className="map-card__title">Why Now</h2>
           <p className="map-card__body">
@@ -483,6 +522,7 @@ export function MindMapCanvas({
             }
           }}
         >
+          <HowItWorksArtAccent />
           <span className="map-card__eyebrow">03 · Workflow</span>
           <h2 className="map-card__title">How It Works</h2>
           <p className="map-card__body">
@@ -545,6 +585,7 @@ export function MindMapCanvas({
             }
           }}
         >
+          <CurveballArtAccent />
           <div className="curveball-header-row">
             <span className="map-card__eyebrow">04 · Live Sub-Agents</span>
             <span className="curveball-model-pill">gemini-4-hydrogen · LOW</span>
@@ -591,6 +632,7 @@ export function MindMapCanvas({
                 }
               }}
             >
+              <BranchCornerFiligree />
               <div className="cb-branch-top">
                 <span className="cb-branch-eyebrow">
                   Curveball · {branch.model}

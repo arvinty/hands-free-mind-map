@@ -181,7 +181,8 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   text-align: left;
-  background: rgba(251, 248, 242, 0.92);
+  overflow: hidden;
+  background: rgba(251, 248, 242, 0.94);
   border: 1px solid var(--paper-border);
   border-radius: 10px;
   padding: 16px 18px;
@@ -193,6 +194,63 @@ button:focus-visible,
     border-color 280ms ease,
     box-shadow 280ms ease,
     background-color 280ms ease;
+}
+
+/* Bespoke editorial line-art accents per node */
+.overview-inner-frame {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(232, 222, 200, 0.16);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.node-accent {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.node-accent--overview {
+  right: 8px;
+  top: 8px;
+  width: 86px;
+  height: 86px;
+}
+
+.node-accent--navigation {
+  right: 6px;
+  top: 4px;
+  width: 64px;
+  height: 64px;
+}
+
+.node-accent--why-now {
+  right: 8px;
+  top: 6px;
+  width: 78px;
+  height: 58px;
+}
+
+.node-accent--how-it-works {
+  right: 6px;
+  top: 4px;
+  width: 62px;
+  height: 50px;
+}
+
+.node-accent--curveball {
+  right: 6px;
+  top: 22px;
+  width: 58px;
+  height: 50px;
+}
+
+.node-accent--branch {
+  right: 4px;
+  top: 4px;
+  width: 38px;
+  height: 38px;
 }
 
 .map-card:hover {

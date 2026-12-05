@@ -295,9 +295,6 @@ export class GeminiLiveClient {
         // Keep spoken assistant output muted during presentation by never playing output audio.
         responseModalities: [Modality.AUDIO],
         temperature: 0,
-        thinkingConfig: {
-          thinkingBudget: 0,
-        },
         realtimeInputConfig: {
           automaticActivityDetection: {
             startOfSpeechSensitivity: StartSensitivity.START_SENSITIVITY_HIGH,

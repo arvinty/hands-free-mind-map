@@ -46,9 +46,9 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
   {
     id: 'title',
     kind: 'map',
-    canonicalCue: 'Hands-Free Mind Map',
-    visibleHeading: 'Hands-Free Mind Map',
-    aliases: ['Center', 'Title', 'Start', 'Home'],
+    canonicalCue: 'On Cue',
+    visibleHeading: 'On Cue',
+    aliases: ['Hands-Free Mind Map', 'Center', 'Title', 'Start', 'Home'],
     shortcutKey: '0',
     rect: { x: 379, y: 353, width: 344, height: 220 },
     accentColor: '#1E3A32',
@@ -57,7 +57,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     id: 'overview',
     kind: 'map',
     canonicalCue: 'Overview',
-    visibleHeading: 'Hands-Free Mind Map',
+    visibleHeading: 'On Cue',
     aliases: [
       "That's the end of the presentation, thank you!",
       "That's the end of the presentation",

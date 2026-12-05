@@ -77,10 +77,19 @@ function computeTargetPose(
   return { x: cx, y: cy, scale };
 }
 
+interface OrbitalBead {
+  cx: number;
+  cy: number;
+  r: number;
+  hollow?: boolean;
+}
+
 const CONNECTOR_SPECS: Record<
   RouteId,
   {
     d: string;
+    spirals: Array<{ d: string; width: number; opacity: number }>;
+    beads: OrbitalBead[];
     start: [number, number];
     end: [number, number];
     color: string;
@@ -91,42 +100,95 @@ const CONNECTOR_SPECS: Record<
   // Centre (Hands-Free Mind Map) -> The Navigation Problem (terracotta)
   'overview->navigation': {
     d: 'M 426 353 C 402 292, 396 250, 368 228',
+    spirals: [
+      { d: 'M 442 353 C 430 296, 424 236, 368 206', width: 1.65, opacity: 0.62 },
+      { d: 'M 408 353 C 378 308, 376 268, 368 250', width: 1.35, opacity: 0.56 },
+      { d: 'M 456 353 C 460 302, 444 248, 412 222', width: 1.05, opacity: 0.42 },
+      { d: 'M 396 353 C 362 326, 344 294, 336 266', width: 1.0, opacity: 0.38 },
+    ],
+    beads: [
+      { cx: 416, cy: 294, r: 4.4, hollow: true },
+      { cx: 388, cy: 256, r: 3.6, hollow: false },
+      { cx: 432, cy: 258, r: 2.6, hollow: false },
+      { cx: 412, cy: 222, r: 3.2, hollow: true },
+      { cx: 336, cy: 266, r: 2.4, hollow: false },
+    ],
     start: [426, 353],
     end: [368, 228],
     color: '#B3543A',
-    baseWidth: 2.8,
-    activeWidth: 4.0,
+    baseWidth: 3.6,
+    activeWidth: 5.0,
   },
   // Centre (Hands-Free Mind Map) -> Why Now (muted violet)
   'overview->why-now': {
     d: 'M 622 353 C 656 294, 678 264, 718 288',
+    spirals: [
+      { d: 'M 604 353 C 624 282, 658 232, 704 246', width: 1.7, opacity: 0.64 },
+      { d: 'M 644 353 C 682 308, 706 290, 744 288', width: 1.4, opacity: 0.58 },
+      { d: 'M 588 353 C 594 292, 616 244, 646 218', width: 1.05, opacity: 0.42 },
+      { d: 'M 662 353 C 708 328, 744 314, 774 316', width: 1.0, opacity: 0.38 },
+    ],
+    beads: [
+      { cx: 646, cy: 292, r: 4.6, hollow: true },
+      { cx: 676, cy: 268, r: 3.8, hollow: false },
+      { cx: 616, cy: 264, r: 2.8, hollow: false },
+      { cx: 646, cy: 218, r: 3.4, hollow: true },
+      { cx: 774, cy: 316, r: 2.6, hollow: false },
+    ],
     start: [622, 353],
     end: [718, 288],
     color: '#69577E',
-    baseWidth: 2.8,
-    activeWidth: 4.0,
+    baseWidth: 3.6,
+    activeWidth: 5.0,
   },
   // Why Now -> How It Works (smaller offshoot, muted violet)
   'why-now->how-it-works': {
     d: 'M 946 288 C 986 312, 1004 330, 1018 359',
+    spirals: [
+      { d: 'M 926 288 C 958 324, 974 342, 994 359', width: 1.5, opacity: 0.6 },
+      { d: 'M 968 288 C 1012 304, 1034 324, 1044 359', width: 1.25, opacity: 0.52 },
+      { d: 'M 986 288 C 1036 298, 1062 316, 1076 340', width: 0.95, opacity: 0.38 },
+    ],
+    beads: [
+      { cx: 990, cy: 320, r: 4.0, hollow: true },
+      { cx: 966, cy: 332, r: 3.0, hollow: false },
+      { cx: 1034, cy: 328, r: 2.8, hollow: false },
+      { cx: 1076, cy: 340, r: 3.1, hollow: true },
+    ],
     start: [946, 288],
     end: [1018, 359],
     color: '#69577E',
-    baseWidth: 2.1,
-    activeWidth: 3.2,
+    baseWidth: 3.0,
+    activeWidth: 4.3,
   },
   // Centre (Hands-Free Mind Map) -> Curveball (warm antique ochre)
   'overview->curveball': {
     d: 'M 379 476 C 364 484, 355 486, 342 484',
+    spirals: [
+      { d: 'M 379 456 C 364 452, 354 456, 342 464', width: 1.55, opacity: 0.62 },
+      { d: 'M 379 496 C 364 510, 354 512, 342 504', width: 1.35, opacity: 0.56 },
+      { d: 'M 379 438 C 362 426, 348 424, 336 430', width: 1.0, opacity: 0.4 },
+      { d: 'M 379 514 C 366 532, 352 542, 336 544', width: 1.0, opacity: 0.38 },
+    ],
+    beads: [
+      { cx: 361, cy: 482, r: 4.0, hollow: true },
+      { cx: 358, cy: 456, r: 2.8, hollow: false },
+      { cx: 358, cy: 508, r: 3.0, hollow: false },
+      { cx: 336, cy: 544, r: 2.8, hollow: true },
+    ],
     start: [379, 476],
     end: [342, 484],
     color: '#9E622B',
-    baseWidth: 2.6,
-    activeWidth: 3.8,
+    baseWidth: 3.4,
+    activeWidth: 4.7,
   },
 };
 
-function buildBranchConnectorPath(branch: CurveballBranch): string {
+function buildBranchConnectorPaths(branch: CurveballBranch): {
+  primary: string;
+  spirals: string[];
+  beads: OrbitalBead[];
+} {
   const cbRect = DESTINATION_BY_ID['curveball'].rect!;
   const cbLeft = cbRect.x;
   const cbBottom = cbRect.y + cbRect.height;
@@ -134,16 +196,38 @@ function buildBranchConnectorPath(branch: CurveballBranch): string {
   const cbMidX = cbRect.x + cbRect.width / 2;
 
   const br = branch.rect;
-  // Branch to the left of Curveball
   if (br.x + br.width <= cbLeft + 10) {
     const endX = br.x + br.width;
     const endY = br.y + br.height / 2;
-    return `M ${cbLeft} ${cbMidY} C ${cbLeft - 24} ${cbMidY}, ${endX + 24} ${endY}, ${endX} ${endY}`;
+    const midX = (cbLeft + endX) / 2;
+    return {
+      primary: `M ${cbLeft} ${cbMidY} C ${cbLeft - 24} ${cbMidY}, ${endX + 24} ${endY}, ${endX} ${endY}`,
+      spirals: [
+        `M ${cbLeft} ${cbMidY - 18} C ${cbLeft - 22} ${cbMidY - 28}, ${endX + 22} ${endY - 24}, ${endX} ${endY - 14}`,
+        `M ${cbLeft} ${cbMidY + 18} C ${cbLeft - 22} ${cbMidY + 28}, ${endX + 22} ${endY + 24}, ${endX} ${endY + 14}`,
+      ],
+      beads: [
+        { cx: midX, cy: (cbMidY + endY) / 2, r: 4.0, hollow: true },
+        { cx: midX - 8, cy: (cbMidY + endY) / 2 - 20, r: 2.8, hollow: false },
+        { cx: midX + 8, cy: (cbMidY + endY) / 2 + 20, r: 2.8, hollow: false },
+      ],
+    };
   }
-  // Branch below Curveball
   const endX = br.x + br.width / 2;
   const endY = br.y;
-  return `M ${cbMidX} ${cbBottom} C ${cbMidX} ${cbBottom + 28}, ${endX} ${endY - 28}, ${endX} ${endY}`;
+  const midY = (cbBottom + endY) / 2;
+  return {
+    primary: `M ${cbMidX} ${cbBottom} C ${cbMidX} ${cbBottom + 28}, ${endX} ${endY - 28}, ${endX} ${endY}`,
+    spirals: [
+      `M ${cbMidX - 20} ${cbBottom} C ${cbMidX - 32} ${cbBottom + 26}, ${endX - 26} ${endY - 24}, ${endX - 16} ${endY}`,
+      `M ${cbMidX + 20} ${cbBottom} C ${cbMidX + 32} ${cbBottom + 26}, ${endX + 26} ${endY - 24}, ${endX + 16} ${endY}`,
+    ],
+    beads: [
+      { cx: (cbMidX + endX) / 2, cy: midY, r: 4.0, hollow: true },
+      { cx: (cbMidX + endX) / 2 - 22, cy: midY - 4, r: 2.8, hollow: false },
+      { cx: (cbMidX + endX) / 2 + 22, cy: midY + 4, r: 2.8, hollow: false },
+    ],
+  };
 }
 
 export function MindMapCanvas({
@@ -305,12 +389,24 @@ export function MindMapCanvas({
             const isActive = activeRoute === routeId;
             return (
               <g key={routeId}>
+                {/* Companion spiraling tendrils */}
+                {spec.spirals.map((sp, i) => (
+                  <path
+                    key={i}
+                    d={sp.d}
+                    className="connector-base"
+                    stroke={spec.color}
+                    strokeWidth={isActive ? sp.width + 0.55 : sp.width}
+                    strokeOpacity={isActive ? Math.min(0.95, sp.opacity + 0.25) : sp.opacity}
+                  />
+                ))}
+                {/* Strong primary connection strand */}
                 <path
                   d={spec.d}
                   className="connector-base"
                   stroke={spec.color}
                   strokeWidth={isActive ? spec.activeWidth : spec.baseWidth}
-                  strokeOpacity={isActive ? 0.92 : 0.42}
+                  strokeOpacity={isActive ? 0.98 : 0.78}
                 />
                 {isActive && !reducedMotion && (
                   <path
@@ -319,54 +415,90 @@ export function MindMapCanvas({
                     pathLength={100}
                     className="connector-pulse"
                     stroke="#FFFDF8"
-                    strokeWidth={spec.activeWidth + 1.1}
+                    strokeWidth={spec.activeWidth + 1.2}
                   />
                 )}
+                {/* Filled & hollow orbital beads along the spiral strands */}
+                {spec.beads.map((bead, idx) => (
+                  <circle
+                    key={idx}
+                    cx={bead.cx}
+                    cy={bead.cy}
+                    r={isActive ? bead.r + 0.5 : bead.r}
+                    fill={bead.hollow ? '#F6F1E7' : spec.color}
+                    fillOpacity={bead.hollow ? 1 : isActive ? 0.96 : 0.8}
+                    stroke={spec.color}
+                    strokeWidth={bead.hollow ? 1.5 : 1.0}
+                    strokeOpacity={isActive ? 0.98 : 0.78}
+                  />
+                ))}
                 <circle
                   cx={spec.start[0]}
                   cy={spec.start[1]}
-                  r={isActive ? 3.4 : 2.6}
+                  r={isActive ? 4.2 : 3.4}
                   fill={spec.color}
-                  fillOpacity={isActive ? 0.9 : 0.5}
+                  fillOpacity={isActive ? 0.98 : 0.82}
                   stroke="#F6F1E7"
-                  strokeWidth="1.2"
+                  strokeWidth="1.4"
                 />
                 <circle
                   cx={spec.end[0]}
                   cy={spec.end[1]}
-                  r={isActive ? 3.4 : 2.6}
+                  r={isActive ? 4.2 : 3.4}
                   fill={spec.color}
-                  fillOpacity={isActive ? 0.9 : 0.5}
+                  fillOpacity={isActive ? 0.98 : 0.82}
                   stroke="#F6F1E7"
-                  strokeWidth="1.2"
+                  strokeWidth="1.4"
                 />
               </g>
             );
           })}
 
           {curveballBranches.map((branch) => {
-            const d = buildBranchConnectorPath(branch);
+            const paths = buildBranchConnectorPaths(branch);
             const isActive = activeCurveballId === branch.id;
             return (
               <g key={branch.id}>
+                {paths.spirals.map((sp, i) => (
+                  <path
+                    key={i}
+                    d={sp}
+                    className="connector-base"
+                    stroke="#9E622B"
+                    strokeWidth={isActive ? 1.8 : 1.35}
+                    strokeOpacity={isActive ? 0.78 : 0.55}
+                    strokeDasharray={branch.status === 'loading' ? '5 4' : undefined}
+                  />
+                ))}
                 <path
-                  d={d}
+                  d={paths.primary}
                   className="connector-base"
                   stroke="#9E622B"
-                  strokeWidth={isActive ? 3.6 : 2.3}
-                  strokeOpacity={isActive ? 0.94 : 0.52}
+                  strokeWidth={isActive ? 4.4 : 3.2}
+                  strokeOpacity={isActive ? 0.96 : 0.78}
                   strokeDasharray={branch.status === 'loading' ? '6 5' : undefined}
                 />
                 {isActive && !reducedMotion && (
                   <path
                     key={`${branch.id}-${routePulseKey}`}
-                    d={d}
+                    d={paths.primary}
                     pathLength={100}
                     className="connector-pulse"
                     stroke="#FFFDF8"
-                    strokeWidth={4.4}
+                    strokeWidth={5.2}
                   />
                 )}
+                {paths.beads.map((bead, idx) => (
+                  <circle
+                    key={idx}
+                    cx={bead.cx}
+                    cy={bead.cy}
+                    r={bead.r}
+                    fill={bead.hollow ? '#F6F1E7' : '#9E622B'}
+                    stroke="#9E622B"
+                    strokeWidth={bead.hollow ? 1.4 : 1.0}
+                  />
+                ))}
               </g>
             );
           })}
@@ -376,7 +508,7 @@ export function MindMapCanvas({
         <section
           role="button"
           tabIndex={0}
-          aria-label="Hands-Free Mind Map"
+          aria-label="On Cue"
           className={`map-card map-card--overview ${(activeDestination === 'title' || activeDestination === 'overview') && !activeCurveballId ? 'map-card--active' : ''}`}
           style={{
             left: overviewRect.x,
@@ -393,10 +525,10 @@ export function MindMapCanvas({
           }}
         >
           <OverviewArtAccent />
-          <span className="map-card__eyebrow">Voice-Guided Presentation</span>
-          <h1 className="map-card__title">Hands-Free Mind Map</h1>
+          <span className="map-card__eyebrow">A hands-free presentation navigator</span>
+          <h1 className="map-card__title">On Cue</h1>
           <p className="map-card__body">
-            A mind-map presentation you navigate by voice. Say a topic and the map takes you there.
+            Say goodbye to clunky, static presentation slides.
           </p>
         </section>
 

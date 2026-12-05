@@ -1,12 +1,23 @@
-# Hands-Free Mind Map
+# On Cue — A Hands-Free Presentation Navigator
 
-A voice-navigated browser presentation that explains and demonstrates itself on one continuous, asymmetric mind map—with a live transition into a 3D artist portfolio gallery powered by **Gemini 4 Live**, React, TypeScript, Vite, React Three Fiber, and Node.js.
+Built for **JustBuildLah with Gemini 4 for Everyone**, **On Cue** is a voice-navigated browser presentation that replaces clunky slide-by-slide decks with a continuous spatial mind map, a live 3D game-asset showcase, and real-time Curveball Q&A sub-agents—powered by **Gemini 4 Live**, **Gemini 4 Hydrogen** with Google Search grounding, React, TypeScript, Vite, React Three Fiber, and Node.js on **Google Cloud Run**.
 
-## Architecture
+## How Gemini 4 & Google Cloud Power This App
 
-- **Single Cloud Run service**: The Node/Express server (`server/index.ts`) serves the built Vite frontend (`dist/`) and the ephemeral token endpoint (`POST /api/token`) on `process.env.PORT || 8080`.
-- **Credential isolation**: `GEMINI_API_KEY` stays strictly on the Node server. The browser requests a single-use, short-lived ephemeral token (`ai.authTokens.create`) and connects directly to `gemini-4-live` over WebSocket.
-- **Deterministic navigation**: All map rectangles, 3D camera presets, spoken cues, aliases, and keyboard shortcuts are derived from one typed destination registry (`src/registry/destinations.ts`). Gemini selects a destination ID via `navigate_to`; the app validates the ID and animates all geometry.
+- **Gemini 4 Live (`gemini-4-live`)**: Streams 16 kHz PCM microphone audio from the browser over WebSocket and resolves spoken presentation cues into deterministic `navigate_to` and `answer_curveball` tool calls in real time—without interrupting the presenter's speech.
+- **Gemini 4 Hydrogen (`gemini-4-hydrogen`, `thinkingLevel: LOW`) + Google Search Grounding**: When an unexpected audience or judge question comes up on the **Curveball** section, Gemini 4 Live delegates to a fast server-side sub-agent (`POST /api/curveball`) that synthesizes project context + live Google Search results and dynamically branches a new visual card onto the mind map.
+- **Single Google Cloud Run Service**: Express (`server/index.ts`) serves the built Vite frontend (`dist/`) and server-only API endpoints (`POST /api/token`, `POST /api/curveball`, `GET /api/health`) on `process.env.PORT || 8080`.
+- **Credential Isolation**: `GEMINI_API_KEY` stays strictly on the Cloud Run server (never bundled in frontend code or committed to Git). The browser requests short-lived, single-use ephemeral Live tokens from `POST /api/token` via `ai.authTokens.create`.
+
+## Technical Merit & Verification
+
+1. **Cue vs. Narration Disambiguation & Zero-Key Browser Audio**:
+   - Captures raw 16 kHz 16-bit PCM mono audio in batched 1024-sample `AudioWorklet` frames (with `ScriptProcessorNode` fallback) to keep WebSocket overhead and main-thread GC minimal, streaming directly to Gemini 4 Live via server-minted single-use ephemeral tokens.
+   - Routes every `navigate_to` tool call through a single typed destination registry (`src/registry/destinations.ts`) that validates destination IDs, deduplicates repeated cues, and smoothly retargets camera animations mid-flight without snapping.
+2. **Seamless 2D Canvas ↔ Persistent 3D WebGL Handoff**:
+   - Keeps one persistent React Three Fiber `<Canvas>` with preloaded Draco-compressed `.glb` assets and crossfading skeletal animations so voice cues transition straight from the 2D mind map into 3D game worlds inside the same Gemini 4 Live session.
+3. **Verification**:
+   - Press **`T`** at any time to open the live **Navigation Trace** drawer (`VOICE`, `CLICK`, `KEYBOARD`, `duplicate-skipped`, and `curveball-spawned` events), alongside the live **Gemini 4 Live** tool-call toast indicator and `GET /api/health` on Cloud Run.
 
 ## Local Setup
 
@@ -14,11 +25,11 @@ A voice-navigated browser presentation that explains and demonstrates itself on 
    ```bash
    npm install
    ```
-2. Create a local `.env` file from `.env.example` (or export `GEMINI_API_KEY` in your shell):
+2. Create a local `.env` file from `.env.example` (never commit `.env`):
    ```bash
    cp .env.example .env
    ```
-3. Build and run the single-service production server:
+3. Build and run the production single-service server:
    ```bash
    npm run build
    npm start
@@ -35,48 +46,44 @@ npm run dev
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
-| `GEMINI_API_KEY` | Yes (for voice) | — | Server-only Google AI / Gemini API key used to mint ephemeral Live tokens. Never bundled into the frontend. |
+| `GEMINI_API_KEY` | Yes (for voice & Curveball) | — | Server-only Google AI / Gemini API key. Never exposed to the browser or repo. |
 | `PORT` | No | `8080` | Listening port (automatically injected by Cloud Run). |
-| `GEMINI_LIVE_MODEL` | No | `gemini-4-live` | Gemini Live model identifier. |
-| `GEMINI_SUBAGENT_MODEL` | No | `gemini-4-hydrogen` | Fastest Gemini 4 model (`thinkingLevel: LOW`) used by the Curveball sub-agent endpoint (`POST /api/curveball`) with Google Search grounding. |
+| `GEMINI_LIVE_MODEL` | No | `gemini-4-live` | Gemini 4 Live audio model identifier. |
+| `GEMINI_SUBAGENT_MODEL` | No | `gemini-4-hydrogen` | Fast Gemini 4 sub-agent model (`thinkingLevel: LOW`) with Google Search grounding. |
 
 ## Voice Cue List
 
-Say any canonical cue or alias on its own (or with a short phrase like *"Show Ceramic Vessel"* or *"Go to Why Now"*). Incidental mentions during narration leave the camera where it is.
+Say any section title or natural cue on its own to move the camera; incidental mentions during narration leave the camera where it is.
 
-| Canonical Cue | Destination ID | Aliases | Keyboard Shortcut |
-| --- | --- | --- | --- |
-| **Overview** | `overview` | Hands-Free Mind Map, Full Map, Start, Home | `1` |
-| **The Navigation Problem** | `navigation` | Navigation Problem, Problem, Navigation | `2` |
-| **Why Now** | `why-now` | Gemini 4 Live | `3` |
-| **How It Works** | `how-it-works` | Workflow, Architecture | `4` |
-| **Curveball** | `curveball` | Curveball Questions, Q&A, Sub-agents | `5` |
-| **Artist Gallery** | `artist-gallery` | Gallery, 3D Gallery, Portfolio | `6` |
-| **Glass Sculpture** | `glass-sculpture` | Glass, Sculpture, Glass Ribbon | `7` |
-| **Ceramic Vessel** | `ceramic-vessel` | Ceramic, Vessel, Vase | `8` |
-| **Mechanical Core** | `mechanical-core` | Mechanical, Core, Rings | `9` |
-| **Back to the map** | `back-to-map` | Back, Return to map | `Esc` |
+| Spoken Cue | Destination ID | Shortcut |
+| --- | --- | --- |
+| **On Cue** / **Start** | `title` | `0` |
+| **The Navigation Problem** / **Problem** | `navigation` | `2` |
+| **Why Now?** | `why-now` | `3` |
+| **As a Game Asset Designer** / *"Imagine you are a game asset designer presenting on your latest creations"* | `how-it-works` | `4` |
+| **New Assets I've Made** | `artist-gallery` | `6` |
+| *"Scroll through the new assets I've made"* | `scroll-assets` | `S` |
+| **Mecha Bot** / **Stylized Fox** / **Combat Trooper** | `mecha-bot`, `wild-fox`, `combat-trooper` | `7`, `8`, `9` |
+| **Back to the map** | `back-to-map` | `Esc` |
+| **What does this achieve?** | `what-this-achieves` | `5` |
+| **Overview** / *"That's the end of the presentation, thank you!"* | `overview` | `1` |
+| *"Gemini, looks like we just got a question we did not expect, …"* (on Curveball) | `answer_curveball` | — |
 
-For unexpected judge or audience questions outside the existing map, say a curveball question (e.g., *"Curveball: How does this handle latency on Cloud Run?"*) or type it inside the **Curveball** card. Gemini 4 Live invokes `answer_curveball`, spinning up a fast `gemini-4-hydrogen` (`thinkingLevel: LOW`) sub-agent with project data and Google Search grounding to dynamically branch a new visual section off **Curveball**.
+Press `T` at any time to toggle the navigation debug trace drawer.
 
-Press `T` at any time to toggle the navigation debug trace drawer (shows `VOICE`, `CLICK`, and `KEYBOARD` events, plus skipped duplicates).
+## Deploy to Google Cloud Run
 
-## Replacing Images & Ornaments
-
-- **Mind-map overview thumbnail** (shown inside *The Navigation Problem*): replace `public/images/map-overview-thumb.png` (recommended 16:9 or 1240×630 PNG).
-- **Artist Gallery thumbnail** (shown inside *How It Works*): replace `public/images/gallery-opening-thumb.png` (captured from the opening camera angle `[0, 4.6, 12]` looking at `[0, 1.4, 0]`).
-- **World-space SVG ornaments**: stored in `src/assets/ornaments/` (`corner-flourish.svg` and `scroll-rule.svg`). See [ASSET_CREDITS.md](./ASSET_CREDITS.md) for source URLs and CC0 public domain rights.
-
-## Deploy to Cloud Run
-
-Deploy as one container service using the included `Dockerfile`:
+Deploy as a single Cloud Run service using the included `Dockerfile`:
 
 ```bash
-gcloud run deploy hands-free-mind-map \
+gcloud run deploy on-cue \
   --source . \
-  --region us-central1 \
+  --region asia-southeast1 \
   --allow-unauthenticated \
   --set-secrets GEMINI_API_KEY=GEMINI_API_KEY:latest
 ```
 
-Alternatively, pass `--set-env-vars GEMINI_API_KEY=...` for a quick staging test (use Secret Manager for production).
+## License & Asset Credits
+
+- **Code License**: [MIT License](./LICENSE)
+- **Third-Party 3D & SVG Assets**: All third-party assets are explicitly open-licensed (CC0 1.0, MIT, CC-BY 4.0) and documented with sources and licenses in [ASSET_CREDITS.md](./ASSET_CREDITS.md).

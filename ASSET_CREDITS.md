@@ -21,7 +21,12 @@ All decorative SVG assets are stored locally in `src/assets/ornaments/` and serv
 - **License / Rights**: Public Domain (CC0 1.0 Universal, per Openclipart terms)
 - **Usage**: Inspires the asymmetric sweeping connector curves rendered as inline SVG paths (arrowhead removed and endpoints adapted to the exact world-space card coordinates).
 
-## 4. Presentation Thumbnails & 3D Artworks
-- **Map Overview Capture** (`public/images/map-overview-thumb.png`): Local capture of the implemented Hands-Free Mind Map canvas.
-- **Artist Gallery Thumbnail** (`public/images/gallery-opening-thumb.png`): Local capture of the implemented 3D Artist Gallery from its opening camera pose `[0, 4.6, 12]` looking at `[0, 1.4, 0]`.
-- **3D Artworks**: Glass Sculpture, Ceramic Vessel, and Mechanical Core are original procedural Three.js / React Three Fiber geometries authored for this project.
+## 4. Presentation Thumbnails & 3D Game Assets
+- **PowerPoint Deck Illustration** (`public/images/powerpoint-deck-thumb.jpg`): Editorial PowerPoint slide deck illustration for the Problem card.
+- **New Assets Showcase Thumbnail** (`public/images/new-assets-thumb.jpg`): Three-world game asset preview showing Mecha Bot, Stylized Fox, and Combat Trooper.
+- **Mecha Bot** (`public/models/RobotExpressive.glb`): Official Three.js example model (`mrdoob/three.js`), originally modeled by Tomás Laulhé and rigged/animated by Don McCurdy (CC0 1.0).
+- **Stylized Fox** (`public/models/Fox.glb`): Official Khronos Group `glTF-Sample-Assets` low-poly animated Fox by PixelMannen / Tom Mignone (CC0 / CC-BY 4.0).
+- **Combat Trooper** (`public/models/Soldier.glb`): Official Three.js example rigged character (`mrdoob/three.js`, sourced from Mixamo).
+- **Spaceship Corridor Environment** (`public/models/environments/space_ship_hallway.glb`): Official Three.js example 3D environment (`mrdoob/three.js`, MIT License).
+- **Snowy Pine Forest Environment**: Original procedural Three.js / React Three Fiber winter woodland authored for this project (MIT License).
+- **Rundown Urban Combat Arena Environment** (`public/models/environments/fps_arena.glb`): Official Three.js example `collision-world.glb` (`mrdoob/three.js`, MIT License), graded in-engine to a gritty dystopian concrete palette.

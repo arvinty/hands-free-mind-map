@@ -757,9 +757,11 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">Responsiveness</span>
           <h2 className="map-card__title">Why Now?</h2>
           <ul className="why-now-bullets">
-            <li>Manually navigating a non-linear presentation map while speaking is tough.</li>
             <li>
-              Gemini 4 Live updates instructions &amp; tools mid-conversation for seamless
+              Manually navigating a non-linear presentation map while speaking used to be difficult.
+            </li>
+            <li>
+              But now, Gemini 4 Live updates instructions &amp; tools mid-conversation for seamless
               transitions.
             </li>
             <li>
@@ -781,7 +783,7 @@ export function MindMapCanvas({
             </div>
             <div className="tool-example-row">
               <span className="tool-cue-pill">
-                “{lastVoiceCommand ? lastVoiceCommand.spokenCue : 'Why Now'}”
+                “{lastVoiceCommand ? lastVoiceCommand.spokenCue : 'Why Now?'}”
               </span>
               <span className="tool-arrow" aria-hidden="true">
                 →

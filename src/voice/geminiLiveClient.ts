@@ -84,10 +84,26 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 
 const AUDIO_WORKLET_SOURCE = `
 class PcmCaptureProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.buffer = new Float32Array(1024);
+    this.offset = 0;
+  }
   process(inputs) {
     const input = inputs[0];
-    if (input && input[0] && input[0].length > 0) {
-      this.port.postMessage(input[0].slice());
+    if (!input || !input[0] || input[0].length === 0) return true;
+    const channel = input[0];
+    let i = 0;
+    while (i < channel.length) {
+      const remaining = this.buffer.length - this.offset;
+      const toCopy = Math.min(remaining, channel.length - i);
+      this.buffer.set(channel.subarray(i, i + toCopy), this.offset);
+      this.offset += toCopy;
+      i += toCopy;
+      if (this.offset >= this.buffer.length) {
+        this.port.postMessage(this.buffer.slice());
+        this.offset = 0;
+      }
     }
     return true;
   }
@@ -334,10 +350,10 @@ export class GeminiLiveClient {
           name: call.name,
           response: {
             ok: spawned,
-            status: spawned ? 'curveball-spawned' : 'not-on-curveball-section',
+            status: spawned ? 'curveball-spawned' : 'invalid-question',
             instruction: spawned
               ? 'Curveball sub-agent launched and camera moved. Remain silent.'
-              : 'Ignored because presenter is not currently on the Curveball section. Remain silent.',
+              : 'No valid question extracted. Remain silent.',
           },
         };
       }

@@ -112,30 +112,65 @@ button:focus-visible,
 .world-ornament--corner-tl {
   left: 26px;
   top: 24px;
-  width: 112px;
+  width: 116px;
   height: auto;
   transform: scaleX(-1);
   opacity: 0.46;
 }
 
+.world-ornament--corner-tr {
+  right: 26px;
+  top: 24px;
+  width: 116px;
+  height: auto;
+  opacity: 0.46;
+}
+
+.world-ornament--corner-bl {
+  left: 26px;
+  bottom: 24px;
+  width: 112px;
+  height: auto;
+  transform: rotate(180deg);
+  opacity: 0.44;
+}
+
 .world-ornament--corner-br {
   right: 26px;
   bottom: 24px;
-  width: 96px;
+  width: 112px;
   height: auto;
   transform: rotate(90deg);
-  opacity: 0.42;
+  opacity: 0.44;
 }
 
-.world-ornament--scroll-bl {
-  left: 492px;
-  top: 174px;
-  width: 152px;
+.world-ornament--scroll-top {
+  left: 486px;
+  top: 162px;
+  width: 164px;
+  height: auto;
+  opacity: 0.46;
+}
+
+.world-ornament--scroll-mid-right {
+  left: 896px;
+  top: 492px;
+  width: 108px;
+  height: auto;
+  opacity: 0.36;
+}
+
+.world-ornament--scroll-bottom-right {
+  left: 984px;
+  top: 774px;
+  width: 168px;
   height: auto;
   opacity: 0.46;
 }
 
 .mindmap-world--focused .world-ornament--corner-tl,
+.mindmap-world--focused .world-ornament--corner-tr,
+.mindmap-world--focused .world-ornament--corner-bl,
 .mindmap-world--focused .world-ornament--corner-br {
   opacity: 0.24;
 }

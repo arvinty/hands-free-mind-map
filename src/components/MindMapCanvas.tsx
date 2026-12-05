@@ -480,13 +480,37 @@ export function MindMapCanvas({
           src={cornerFlourishUrl}
           alt=""
           aria-hidden="true"
+          className="world-ornament world-ornament--corner-tr"
+        />
+        <img
+          src={cornerFlourishUrl}
+          alt=""
+          aria-hidden="true"
+          className="world-ornament world-ornament--corner-bl"
+        />
+        <img
+          src={cornerFlourishUrl}
+          alt=""
+          aria-hidden="true"
           className="world-ornament world-ornament--corner-br"
         />
         <img
           src={scrollRuleUrl}
           alt=""
           aria-hidden="true"
-          className="world-ornament world-ornament--scroll-bl"
+          className="world-ornament world-ornament--scroll-top"
+        />
+        <img
+          src={scrollRuleUrl}
+          alt=""
+          aria-hidden="true"
+          className="world-ornament world-ornament--scroll-mid-right"
+        />
+        <img
+          src={scrollRuleUrl}
+          alt=""
+          aria-hidden="true"
+          className="world-ornament world-ornament--scroll-bottom-right"
         />
 
         {/* Inline SVG asymmetric connectors + dynamic curveball branch curves */}

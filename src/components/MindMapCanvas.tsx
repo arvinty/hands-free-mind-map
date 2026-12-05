@@ -22,7 +22,6 @@ interface MindMapCanvasProps {
   curveballBranches: CurveballBranch[];
   activeCurveballId: string | null;
   onNavigate: (destination: DestinationId, source: NavigationSource) => void;
-  onSpawnCurveball: (question: string, source: NavigationSource) => void;
   onFocusCurveball: (branchId: string, source: NavigationSource) => void;
 }
 
@@ -138,7 +137,6 @@ export function MindMapCanvas({
   curveballBranches,
   activeCurveballId,
   onNavigate,
-  onSpawnCurveball,
   onFocusCurveball,
 }: MindMapCanvasProps) {
   const reducedMotion = useReducedMotion();
@@ -146,7 +144,6 @@ export function MindMapCanvas({
     w: typeof window !== 'undefined' ? window.innerWidth : 1280,
     h: typeof window !== 'undefined' ? window.innerHeight : 720,
   }));
-  const [curveballDraft, setCurveballDraft] = useState('');
 
   useEffect(() => {
     const onResize = () => {
@@ -246,14 +243,6 @@ export function MindMapCanvas({
   const isFocused = activeDestination !== 'overview' || activeCurveballId !== null;
   const [mapThumbMissing, setMapThumbMissing] = useState(false);
   const [galleryThumbMissing, setGalleryThumbMissing] = useState(false);
-
-  const handleCurveballSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = curveballDraft.trim();
-    if (!q) return;
-    setCurveballDraft('');
-    onSpawnCurveball(q, 'click');
-  };
 
   return (
     <div
@@ -566,23 +555,16 @@ export function MindMapCanvas({
             sub-agent—with full project data and live web search—to branch a new visual answer.
           </p>
 
-          <form
-            className="curveball-form"
-            onSubmit={handleCurveballSubmit}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <input
-              type="text"
-              className="curveball-input"
-              value={curveballDraft}
-              onChange={(e) => setCurveballDraft(e.target.value)}
-              placeholder="Ask a judge curveball…"
-              aria-label="Ask a curveball question"
-            />
-            <button type="submit" className="curveball-submit">
-              Branch
-            </button>
-          </form>
+          <div className="curveball-voice-cue">
+            <span className="curveball-voice-cue__label">
+              {curveballBranches.length > 0
+                ? `${curveballBranches.length} live ${curveballBranches.length === 1 ? 'branch' : 'branches'} spawned`
+                : 'Voice trigger'}
+            </span>
+            <span className="curveball-voice-cue__phrase">
+              “Gemini, looks like we just got a question we did not expect, …”
+            </span>
+          </div>
         </section>
 
         {/* Dynamically branched Curveball Extension Cards */}

@@ -30,6 +30,9 @@ export function App() {
   const spawnCurveballRef = useRef(nav.spawnCurveball);
   spawnCurveballRef.current = nav.spawnCurveball;
 
+  const activeDestinationRef = useRef(nav.activeDestination);
+  activeDestinationRef.current = nav.activeDestination;
+
   useEffect(() => {
     const client = new GeminiLiveClient({
       onStatusChange: (status, message) => {
@@ -41,7 +44,12 @@ export function App() {
         return dispatchRef.current(destination, 'voice', spokenCue);
       },
       onCurveballToolCall: (question) => {
+        // Only spawn dynamic Curveball branches when currently on the Curveball section
+        if (activeDestinationRef.current !== 'curveball') {
+          return false;
+        }
         void spawnCurveballRef.current(question, 'voice');
+        return true;
       },
     });
     liveClientRef.current = client;
@@ -152,9 +160,6 @@ export function App() {
         curveballBranches={nav.curveballBranches}
         activeCurveballId={nav.activeCurveballId}
         onNavigate={handleNavigate}
-        onSpawnCurveball={(q, source) => {
-          void nav.spawnCurveball(q, source);
-        }}
         onFocusCurveball={nav.focusCurveballBranch}
       />
 

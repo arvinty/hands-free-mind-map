@@ -25,7 +25,7 @@ export interface GeminiLiveClientOptions {
     status: string;
     resolvedDestination: string | null;
   };
-  onCurveballToolCall: (question: string) => void;
+  onCurveballToolCall: (question: string) => boolean;
 }
 
 interface TokenResponse {
@@ -328,16 +328,16 @@ export class GeminiLiveClient {
       if (call.name === 'answer_curveball') {
         const args = (call.args ?? {}) as Record<string, unknown>;
         const question = typeof args.question === 'string' ? args.question.trim() : '';
-        if (question) {
-          this.options.onCurveballToolCall(question);
-        }
+        const spawned = question ? this.options.onCurveballToolCall(question) : false;
         return {
           id: call.id,
           name: call.name,
           response: {
-            ok: Boolean(question),
-            status: question ? 'curveball-spawned' : 'missing-question',
-            instruction: 'Curveball sub-agent launched and camera moved. Remain silent.',
+            ok: spawned,
+            status: spawned ? 'curveball-spawned' : 'not-on-curveball-section',
+            instruction: spawned
+              ? 'Curveball sub-agent launched and camera moved. Remain silent.'
+              : 'Ignored because presenter is not currently on the Curveball section. Remain silent.',
           },
         };
       }

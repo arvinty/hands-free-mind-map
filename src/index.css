@@ -892,45 +892,30 @@ button:focus-visible,
   white-space: nowrap;
 }
 
-.curveball-form {
+.curveball-voice-cue {
   margin-top: auto;
-  padding-top: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(158, 98, 43, 0.08);
+  border: 1px solid rgba(158, 98, 43, 0.22);
   display: flex;
-  gap: 5px;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.curveball-input {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(158, 98, 43, 0.28);
-  background: #ffffff;
-  color: var(--ink-primary);
-}
-
-.curveball-input:focus {
-  outline: none;
-  border-color: #9e622b;
-}
-
-.curveball-submit {
-  appearance: none;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 9px;
-  background: #9e622b;
-  color: #fbf8f2;
-  font-size: 9.8px;
+.curveball-voice-cue__label {
+  font-size: 8px;
   font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a5322;
 }
 
-.curveball-submit:hover {
-  background: #875120;
+.curveball-voice-cue__phrase {
+  font-size: 9.2px;
+  line-height: 1.32;
+  color: var(--ink-primary);
+  font-style: italic;
 }
 
 .map-card--curveball-branch {

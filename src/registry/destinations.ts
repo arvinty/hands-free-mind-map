@@ -41,7 +41,7 @@ export interface DestinationDefinition {
 }
 
 export const WORLD_WIDTH = 1380;
-export const WORLD_HEIGHT = 720;
+export const WORLD_HEIGHT = 940;
 export const GALLERY_FOV = 42;
 
 export const DESTINATIONS: readonly DestinationDefinition[] = [
@@ -78,7 +78,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'The Navigation Problem',
     aliases: ['Navigation Problem', 'Problem', 'Navigation'],
     shortcutKey: '2',
-    rect: { x: 64, y: 76, width: 298, height: 245 },
+    rect: { x: 78, y: 76, width: 298, height: 245 },
     accentColor: '#B3543A',
   },
   {
@@ -88,7 +88,7 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
     visibleHeading: 'Why Now?',
     aliases: ['Why Now', 'Gemini 4 Live'],
     shortcutKey: '3',
-    rect: { x: 758, y: 58, width: 360, height: 234 },
+    rect: { x: 742, y: 58, width: 360, height: 234 },
     accentColor: '#69577E',
   },
   {
@@ -121,10 +121,10 @@ export const DESTINATIONS: readonly DestinationDefinition[] = [
   {
     id: 'what-this-achieves',
     kind: 'map',
-    canonicalCue: 'What this achieve?',
-    visibleHeading: 'What this achieve?',
-    aliases: ['What does this achieve', 'What this achieves', 'Impact', 'Takeaway', 'Summary'],
-    rect: { x: 432, y: 60, width: 256, height: 224 },
+    canonicalCue: 'What does this achieve?',
+    visibleHeading: 'What does this achieve?',
+    aliases: ['What this achieve?', 'What this achieves', 'Impact', 'Takeaway', 'Summary'],
+    rect: { x: 544, y: 694, width: 292, height: 204 },
     accentColor: '#2B5B4E',
   },
   {

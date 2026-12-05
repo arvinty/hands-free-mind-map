@@ -90,98 +90,83 @@ const CONNECTOR_SPECS: Record<
     d: string;
     spirals: Array<{ d: string; width: number; opacity: number }>;
     beads: OrbitalBead[];
-    start: [number, number];
-    end: [number, number];
+    gradCoords: [number, number, number, number];
     color: string;
     baseWidth: number;
     activeWidth: number;
   }
 > = {
-  // Centre (On Cue: 518..862, 386..606) -> The Navigation Problem (78..376, 76..321)
+  // Centre (518..862, 386..606) -> The Navigation Problem (78..376, 76..321)
+  // Smooth horizontal-to-horizontal S-curve ribbon (C1 tangent at both edges)
   'overview->navigation': {
-    d: 'M 556 386 C 510 304, 466 246, 376 218',
+    d: 'M 518 424 C 446 424, 448 258, 376 258',
     spirals: [
-      { d: 'M 580 386 C 546 296, 492 222, 376 190', width: 1.7, opacity: 0.62 },
-      { d: 'M 532 386 C 482 322, 440 274, 376 248', width: 1.4, opacity: 0.56 },
-      { d: 'M 602 386 C 578 308, 536 242, 468 202', width: 1.05, opacity: 0.42 },
-      { d: 'M 518 408 C 462 362, 422 324, 396 286', width: 1.0, opacity: 0.38 },
+      { d: 'M 518 411 C 454 411, 456 245, 376 245', width: 1.5, opacity: 0.56 },
+      { d: 'M 518 437 C 438 437, 440 271, 376 271', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 486, cy: 288, r: 4.8, hollow: true },
-      { cx: 444, cy: 244, r: 3.8, hollow: false },
-      { cx: 526, cy: 256, r: 2.8, hollow: false },
-      { cx: 468, cy: 202, r: 3.5, hollow: true },
-      { cx: 396, cy: 286, r: 2.6, hollow: false },
+      { cx: 447, cy: 341, r: 4.5, hollow: true },
+      { cx: 462, cy: 368, r: 2.9, hollow: false },
+      { cx: 432, cy: 314, r: 2.9, hollow: false },
     ],
-    start: [556, 386],
-    end: [376, 218],
+    gradCoords: [518, 424, 376, 258],
     color: '#B3543A',
-    baseWidth: 3.6,
-    activeWidth: 5.0,
+    baseWidth: 3.4,
+    activeWidth: 4.8,
   },
-  // Centre (On Cue: 518..862, 386..606) -> Why Now (742..1102, 58..292)
+  // Centre (518..862, 386..606) -> Why Now (742..1102, 58..292)
+  // Smooth vertical-to-vertical S-curve ribbon
   'overview->why-now': {
-    d: 'M 756 386 C 788 326, 816 300, 862 292',
+    d: 'M 786 386 C 786 336, 858 342, 858 292',
     spirals: [
-      { d: 'M 730 386 C 748 312, 774 268, 822 252', width: 1.7, opacity: 0.64 },
-      { d: 'M 784 386 C 824 342, 858 316, 902 292', width: 1.4, opacity: 0.58 },
-      { d: 'M 708 386 C 708 318, 720 264, 742 228', width: 1.05, opacity: 0.42 },
-      { d: 'M 810 386 C 864 356, 906 336, 944 334', width: 1.0, opacity: 0.38 },
+      { d: 'M 773 386 C 773 328, 845 334, 845 292', width: 1.5, opacity: 0.56 },
+      { d: 'M 799 386 C 799 344, 871 350, 871 292', width: 1.25, opacity: 0.46 },
     ],
     beads: [
-      { cx: 790, cy: 326, r: 4.8, hollow: true },
-      { cx: 826, cy: 302, r: 3.8, hollow: false },
-      { cx: 746, cy: 294, r: 2.8, hollow: false },
-      { cx: 822, cy: 252, r: 3.4, hollow: true },
-      { cx: 944, cy: 334, r: 2.7, hollow: false },
+      { cx: 822, cy: 339, r: 4.5, hollow: true },
+      { cx: 798, cy: 346, r: 2.9, hollow: false },
+      { cx: 846, cy: 332, r: 2.9, hollow: false },
     ],
-    start: [756, 386],
-    end: [862, 292],
+    gradCoords: [786, 386, 858, 292],
     color: '#69577E',
-    baseWidth: 3.6,
-    activeWidth: 5.0,
+    baseWidth: 3.4,
+    activeWidth: 4.8,
   },
   // Why Now (742..1102, 58..292) -> How It Works (1036..1300, 404..634)
+  // Smooth vertical-to-vertical S-curve offshoot ribbon
   'why-now->how-it-works': {
-    d: 'M 1038 292 C 1094 332, 1126 362, 1144 404',
+    d: 'M 1046 292 C 1046 352, 1152 344, 1152 404',
     spirals: [
-      { d: 'M 1010 292 C 1054 346, 1084 374, 1112 404', width: 1.55, opacity: 0.6 },
-      { d: 'M 1068 292 C 1130 322, 1160 354, 1178 404', width: 1.3, opacity: 0.52 },
-      { d: 'M 1092 292 C 1158 314, 1196 342, 1218 378', width: 1.0, opacity: 0.38 },
+      { d: 'M 1034 292 C 1034 360, 1140 352, 1140 404', width: 1.4, opacity: 0.54 },
+      { d: 'M 1058 292 C 1058 344, 1164 336, 1164 404', width: 1.15, opacity: 0.44 },
     ],
     beads: [
-      { cx: 1106, cy: 344, r: 4.4, hollow: true },
-      { cx: 1068, cy: 362, r: 3.2, hollow: false },
-      { cx: 1152, cy: 356, r: 3.0, hollow: false },
-      { cx: 1218, cy: 378, r: 3.3, hollow: true },
+      { cx: 1099, cy: 348, r: 4.2, hollow: true },
+      { cx: 1072, cy: 339, r: 2.7, hollow: false },
+      { cx: 1126, cy: 357, r: 2.7, hollow: false },
     ],
-    start: [1038, 292],
-    end: [1144, 404],
+    gradCoords: [1046, 292, 1152, 404],
     color: '#69577E',
-    baseWidth: 3.1,
-    activeWidth: 4.4,
+    baseWidth: 3.0,
+    activeWidth: 4.2,
   },
-  // Centre (On Cue: 518..862, 386..606) -> Curveball (74..352, 416..630)
+  // Centre (518..862, 386..606) -> Curveball (74..352, 416..630)
+  // Smooth horizontal-to-horizontal gentle wave ribbon
   'overview->curveball': {
-    d: 'M 518 510 C 460 526, 414 528, 352 518',
+    d: 'M 518 524 C 458 524, 412 520, 352 520',
     spirals: [
-      { d: 'M 518 486 C 466 476, 416 480, 352 494', width: 1.6, opacity: 0.62 },
-      { d: 'M 518 534 C 464 558, 412 560, 352 544', width: 1.4, opacity: 0.56 },
-      { d: 'M 518 464 C 472 444, 428 438, 386 446', width: 1.05, opacity: 0.4 },
-      { d: 'M 518 556 C 474 584, 426 594, 380 588', width: 1.0, opacity: 0.38 },
+      { d: 'M 518 511 C 458 511, 412 507, 352 507', width: 1.45, opacity: 0.56 },
+      { d: 'M 518 537 C 458 537, 412 533, 352 533', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 438, cy: 522, r: 4.6, hollow: true },
-      { cx: 432, cy: 482, r: 3.2, hollow: false },
-      { cx: 434, cy: 556, r: 3.4, hollow: false },
-      { cx: 386, cy: 446, r: 3.0, hollow: true },
-      { cx: 380, cy: 588, r: 2.8, hollow: true },
+      { cx: 435, cy: 522, r: 4.3, hollow: true },
+      { cx: 458, cy: 510, r: 2.8, hollow: false },
+      { cx: 412, cy: 534, r: 2.8, hollow: false },
     ],
-    start: [518, 510],
-    end: [352, 518],
+    gradCoords: [518, 524, 352, 520],
     color: '#9E622B',
-    baseWidth: 3.5,
-    activeWidth: 4.8,
+    baseWidth: 3.2,
+    activeWidth: 4.6,
   },
 };
 
@@ -386,31 +371,26 @@ export function MindMapCanvas({
           aria-hidden="true"
         >
           <defs>
-            {/* Soft opacity-fading gradients so connectors blend gently into every card outline */}
-            <linearGradient id="grad-overview->navigation" gradientUnits="userSpaceOnUse" x1="556" y1="386" x2="376" y2="218">
-              <stop offset="0%" stopColor="#B3543A" stopOpacity="0.34" />
-              <stop offset="22%" stopColor="#B3543A" stopOpacity="0.95" />
-              <stop offset="78%" stopColor="#B3543A" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#B3543A" stopOpacity="0.38" />
-            </linearGradient>
-            <linearGradient id="grad-overview->why-now" gradientUnits="userSpaceOnUse" x1="756" y1="386" x2="862" y2="292">
-              <stop offset="0%" stopColor="#69577E" stopOpacity="0.34" />
-              <stop offset="22%" stopColor="#69577E" stopOpacity="0.95" />
-              <stop offset="78%" stopColor="#69577E" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#69577E" stopOpacity="0.38" />
-            </linearGradient>
-            <linearGradient id="grad-why-now->how-it-works" gradientUnits="userSpaceOnUse" x1="1038" y1="292" x2="1144" y2="404">
-              <stop offset="0%" stopColor="#69577E" stopOpacity="0.36" />
-              <stop offset="24%" stopColor="#69577E" stopOpacity="0.92" />
-              <stop offset="76%" stopColor="#69577E" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#69577E" stopOpacity="0.38" />
-            </linearGradient>
-            <linearGradient id="grad-overview->curveball" gradientUnits="userSpaceOnUse" x1="518" y1="510" x2="352" y2="518">
-              <stop offset="0%" stopColor="#9E622B" stopOpacity="0.34" />
-              <stop offset="24%" stopColor="#9E622B" stopOpacity="0.95" />
-              <stop offset="76%" stopColor="#9E622B" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#9E622B" stopOpacity="0.38" />
-            </linearGradient>
+            {(Object.keys(CONNECTOR_SPECS) as RouteId[]).map((routeId) => {
+              const spec = CONNECTOR_SPECS[routeId];
+              const [x1, y1, x2, y2] = spec.gradCoords;
+              return (
+                <linearGradient
+                  key={routeId}
+                  id={`grad-${routeId}`}
+                  gradientUnits="userSpaceOnUse"
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                >
+                  <stop offset="0%" stopColor={spec.color} stopOpacity="0.12" />
+                  <stop offset="18%" stopColor={spec.color} stopOpacity="0.92" />
+                  <stop offset="82%" stopColor={spec.color} stopOpacity="0.92" />
+                  <stop offset="100%" stopColor={spec.color} stopOpacity="0.12" />
+                </linearGradient>
+              );
+            })}
           </defs>
 
           {(Object.keys(CONNECTOR_SPECS) as RouteId[]).map((routeId) => {
@@ -568,28 +548,32 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">01 · The Problem</span>
           <h2 className="map-card__title">The Navigation Problem</h2>
           <p className="map-card__body">
-            A non-linear presentation can follow the conversation anywhere. When someone asks about
-            an earlier detail, the presenter has to remember where it lives, find it on the map, and
-            move the view while still speaking.
+            Work PowerPoint decks have always been clunky, locking you into a rigid slide-by-slide
+            flow. When a conversation jumps ahead or circles back, you’re stuck clicking through
+            slides while trying to keep talking.
           </p>
           <div className="problem-thumb-wrap">
             <div className="problem-thumb-frame">
               {!mapThumbMissing ? (
                 <img
-                  src="/images/map-overview-thumb.png"
-                  alt="Full mind-map overview showing non-linear branches"
+                  src="/images/powerpoint-deck-thumb.jpg"
+                  alt="PowerPoint presentation deck with a linear slide-by-slide sidebar"
                   className="problem-thumb-img"
                   onError={() => setMapThumbMissing(true)}
                 />
               ) : (
                 <svg viewBox="0 0 124 63" width="100%" height="100%" aria-hidden="true">
                   <rect width="124" height="63" fill="#F6F1E7" />
-                  <rect x="38" y="35" width="34" height="22" rx="2" fill="#1E3A32" />
+                  <rect width="124" height="10" fill="#B3543A" />
+                  <rect x="4" y="14" width="22" height="12" rx="1.5" fill="#E8DFD1" stroke="#B3543A" strokeWidth="1" />
+                  <rect x="4" y="29" width="22" height="12" rx="1.5" fill="#EDE6DA" />
+                  <rect x="4" y="44" width="22" height="12" rx="1.5" fill="#EDE6DA" />
+                  <rect x="32" y="14" width="86" height="44" rx="2" fill="#FFFDF8" stroke="#D9CEBD" />
                 </svg>
               )}
             </div>
             <span className="problem-thumb-caption">
-              Locating a detail across an open canvas interrupts the flow of speech.
+              Clicking backward and forward through a rigid deck breaks the flow.
             </span>
           </div>
         </section>
@@ -598,7 +582,7 @@ export function MindMapCanvas({
         <section
           role="button"
           tabIndex={0}
-          aria-label="Why Now"
+          aria-label="Why Now?"
           className={`map-card map-card--why-now ${activeDestination === 'why-now' ? 'map-card--active' : ''}`}
           style={{
             left: whyRect.x,
@@ -616,10 +600,12 @@ export function MindMapCanvas({
         >
           <WhyNowArtAccent />
           <span className="map-card__eyebrow">02 · Responsiveness</span>
-          <h2 className="map-card__title">Why Now</h2>
+          <h2 className="map-card__title">Why Now?</h2>
           <p className="map-card__body">
-            Gemini 4 Live listens as you present and resolves a spoken topic into a navigation
-            action. Faster voice interaction makes this feel natural in a live talk.
+            Gemini 4 Live now allows apps to update instructions and tools mid-conversation
+            instantly, enabling seamless transitions between presentation sections. The app has
+            mapped out exact coordinates within the mind map to navigate to on voice cues—like now:
+            “Imagine you are a game asset designer presenting on your latest creations.”
           </p>
 
           <div className={`tool-example-box ${lastVoiceCommand ? 'tool-example-box--live' : ''}`}>

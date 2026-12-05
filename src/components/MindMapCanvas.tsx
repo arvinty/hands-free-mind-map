@@ -170,20 +170,20 @@ const CONNECTOR_SPECS: Record<
     baseWidth: 3.2,
     activeWidth: 4.6,
   },
-  // Centre (518..862, 386..606) -> What does this achieve? (544..836, 694..898)
-  // Smooth vertical ribbon flowing straight down from the centre hub
-  'overview->what-this-achieves': {
-    d: 'M 690 606 C 690 644, 690 656, 690 694',
+  // As a Game Asset Designer (1036..1300, 404..634) -> What does this achieve? (544..836, 694..898)
+  // Smooth sweeping vertical-to-horizontal ribbon connecting section 3 to section 4
+  'how-it-works->what-this-achieves': {
+    d: 'M 1124 634 C 1124 760, 960 796, 836 796',
     spirals: [
-      { d: 'M 676 606 C 670 642, 670 658, 676 694', width: 1.45, opacity: 0.56 },
-      { d: 'M 704 606 C 710 642, 710 658, 704 694', width: 1.2, opacity: 0.46 },
+      { d: 'M 1138 634 C 1138 772, 968 809, 836 809', width: 1.45, opacity: 0.56 },
+      { d: 'M 1110 634 C 1110 748, 952 783, 836 783', width: 1.2, opacity: 0.46 },
     ],
     beads: [
-      { cx: 690, cy: 650, r: 4.3, hollow: true },
-      { cx: 672, cy: 642, r: 2.8, hollow: false },
-      { cx: 708, cy: 658, r: 2.8, hollow: false },
+      { cx: 1026, cy: 762, r: 4.3, hollow: true },
+      { cx: 1054, cy: 742, r: 2.8, hollow: false },
+      { cx: 994, cy: 778, r: 2.8, hollow: false },
     ],
-    gradCoords: [690, 606, 690, 694],
+    gradCoords: [1124, 634, 836, 796],
     color: '#2B5B4E',
     baseWidth: 3.3,
     activeWidth: 4.7,
@@ -573,7 +573,7 @@ export function MindMapCanvas({
           }}
         >
           <NavigationArtAccent />
-          <span className="map-card__eyebrow">01 · The Problem</span>
+          <span className="map-card__eyebrow">The Problem</span>
           <h2 className="map-card__title">The Navigation Problem</h2>
           <p className="map-card__body">
             Using PowerPoint decks for work presentations have always been clunky, locking you into
@@ -627,7 +627,7 @@ export function MindMapCanvas({
           }}
         >
           <WhyNowArtAccent />
-          <span className="map-card__eyebrow">02 · Responsiveness</span>
+          <span className="map-card__eyebrow">Responsiveness</span>
           <h2 className="map-card__title">Why Now?</h2>
           <p className="map-card__body">
             Gemini 4 Live now allows apps to update instructions and tools mid-conversation
@@ -681,7 +681,7 @@ export function MindMapCanvas({
           }}
         >
           <HowItWorksArtAccent />
-          <span className="map-card__eyebrow">03 · 3D Showcase</span>
+          <span className="map-card__eyebrow">3D Showcase</span>
           <h2 className="map-card__title">As a Game Asset Designer</h2>
           <p className="map-card__body">
             Easily navigate through a complex 3D environment to display your new assets in action.
@@ -737,7 +737,7 @@ export function MindMapCanvas({
         >
           <CurveballArtAccent />
           <div className="curveball-header-row">
-            <span className="map-card__eyebrow">04 · Live Sub-Agents</span>
+            <span className="map-card__eyebrow">Live Sub-Agents</span>
             <span className="curveball-model-pill">gemini-4-hydrogen · LOW</span>
           </div>
           <h2 className="map-card__title">Curveball</h2>
@@ -779,11 +779,12 @@ export function MindMapCanvas({
           }}
         >
           <AchieveArtAccent />
-          <span className="map-card__eyebrow">05 · Presentations Revolutionised</span>
+          <span className="map-card__eyebrow">Presentations Revolutionised</span>
           <h2 className="map-card__title">What does this achieve?</h2>
           <p className="map-card__body">
-            Presentations that move at the speed of conversation—hands-free navigation, interactive
-            3D showcases, and live AI answers without ever touching a clicker.
+            Presenters can now navigate precisely through a complete picture of their ideas at the
+            speed of conversation, without ever touching a clicker. Transitions between ideas are
+            natural and how everything connects is clearly visible.
           </p>
           <div className="achieve-pills">
             <span className="achieve-pill">Stay in flow</span>

@@ -309,7 +309,7 @@ export function useNavigationController() {
 
       let resolved: MapDestinationId | GalleryDestinationId;
       if (rawDestination === 'back-to-map') {
-        resolved = lastMapSectionRef.current;
+        resolved = 'curveball';
       } else {
         resolved = rawDestination;
       }

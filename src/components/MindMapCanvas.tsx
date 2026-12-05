@@ -844,39 +844,13 @@ export function MindMapCanvas({
           <CurveballArtAccent />
           <div className="curveball-header-row">
             <span className="map-card__eyebrow">Two-Model Split</span>
-            <span className="curveball-model-pill">live → hydrogen · LOW + Search</span>
+            <span className="curveball-model-pill">live → hydrogen · Database + Search</span>
           </div>
           <h2 className="map-card__title">Curveball</h2>
           <p className="map-card__body">
             When a client asks a question outside the map, Gemini 4 Live spins up a fast Gemini 4
             sub-agent—with full project data and live web search—to branch a new visual answer.
           </p>
-
-          <div className="curveball-voice-cue">
-            <div className="curveball-voice-cue__top">
-              <span className="curveball-voice-cue__label">
-                {curveballBranches.length > 0
-                  ? `${curveballBranches.length} live ${curveballBranches.length === 1 ? 'branch' : 'branches'} spawned`
-                  : 'Demo Curveball'}
-              </span>
-              <button
-                type="button"
-                className="curveball-demo-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSpawnCurveball(
-                    'What was a hard part you got working and how did you check it?',
-                    'click',
-                  );
-                }}
-              >
-                Run Demo
-              </button>
-            </div>
-            <span className="curveball-voice-cue__phrase">
-              “What was a hard part you got working and how did you check it?”
-            </span>
-          </div>
         </section>
 
         {/* 6. Final Section: What does this achieve? */}
@@ -903,7 +877,7 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">Presentations Revolutionised</span>
           <h2 className="map-card__title">What does this achieve?</h2>
           <p className="map-card__body">
-            Presenters can now navigate precisely through a complete picture of their ideas at the
+            Presenters can now navigate precisely through a complete picture of their ideas, at the
             speed of conversation, without ever touching a clicker. Transitions between ideas are
             natural and how everything connects is clearly visible.
           </p>
@@ -949,7 +923,7 @@ export function MindMapCanvas({
                 )}
               </div>
 
-              <h3 className="cb-branch-title">{branch.title}</h3>
+              <h3 className="cb-branch-title">{branch.question}</h3>
 
               {/* Dominant Visual */}
               {branch.status === 'loading' ? (
@@ -963,16 +937,13 @@ export function MindMapCanvas({
 
               <p className="cb-branch-summary">{branch.summary}</p>
 
-              <div className="cb-branch-footer">
-                <span className="cb-branch-q" title={branch.question}>
-                  Q: “{branch.question}”
-                </span>
-                {branch.sources.length > 0 && (
+              {branch.sources.length > 0 && (
+                <div className="cb-branch-footer">
                   <span className="cb-branch-sources">
                     {branch.sources.map((s) => s.title).join(' · ')}
                   </span>
-                )}
-              </div>
+                </div>
+              )}
             </section>
           );
         })}

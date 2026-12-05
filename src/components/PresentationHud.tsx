@@ -103,7 +103,7 @@ export function PresentationHud({
           <span className="live-tool-toast__dot" aria-hidden="true" />
           <span className="live-tool-toast__label">
             {lastVoiceCommand.toolName === 'answer_curveball'
-              ? 'Gemini 4 Live → Hydrogen · LOW + Search'
+              ? 'Gemini 4 Live → Hydrogen · Database + Search'
               : 'Gemini 4 Live · 16 kHz PCM'}
           </span>
           <code className="live-tool-toast__call">

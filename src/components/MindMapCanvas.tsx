@@ -385,29 +385,58 @@ export function MindMapCanvas({
           viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
           aria-hidden="true"
         >
+          <defs>
+            {/* Soft opacity-fading gradients so connectors blend gently into every card outline */}
+            <linearGradient id="grad-overview->navigation" gradientUnits="userSpaceOnUse" x1="556" y1="386" x2="376" y2="218">
+              <stop offset="0%" stopColor="#B3543A" stopOpacity="0.34" />
+              <stop offset="22%" stopColor="#B3543A" stopOpacity="0.95" />
+              <stop offset="78%" stopColor="#B3543A" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#B3543A" stopOpacity="0.38" />
+            </linearGradient>
+            <linearGradient id="grad-overview->why-now" gradientUnits="userSpaceOnUse" x1="756" y1="386" x2="862" y2="292">
+              <stop offset="0%" stopColor="#69577E" stopOpacity="0.34" />
+              <stop offset="22%" stopColor="#69577E" stopOpacity="0.95" />
+              <stop offset="78%" stopColor="#69577E" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#69577E" stopOpacity="0.38" />
+            </linearGradient>
+            <linearGradient id="grad-why-now->how-it-works" gradientUnits="userSpaceOnUse" x1="1038" y1="292" x2="1144" y2="404">
+              <stop offset="0%" stopColor="#69577E" stopOpacity="0.36" />
+              <stop offset="24%" stopColor="#69577E" stopOpacity="0.92" />
+              <stop offset="76%" stopColor="#69577E" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#69577E" stopOpacity="0.38" />
+            </linearGradient>
+            <linearGradient id="grad-overview->curveball" gradientUnits="userSpaceOnUse" x1="518" y1="510" x2="352" y2="518">
+              <stop offset="0%" stopColor="#9E622B" stopOpacity="0.34" />
+              <stop offset="24%" stopColor="#9E622B" stopOpacity="0.95" />
+              <stop offset="76%" stopColor="#9E622B" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#9E622B" stopOpacity="0.38" />
+            </linearGradient>
+          </defs>
+
           {(Object.keys(CONNECTOR_SPECS) as RouteId[]).map((routeId) => {
             const spec = CONNECTOR_SPECS[routeId];
             const isActive = activeRoute === routeId;
+            const gradStroke = `url(#grad-${routeId})`;
             return (
               <g key={routeId}>
-                {/* Companion spiraling tendrils */}
+                {/* Companion spiraling tendrils fading gently into each box edge */}
                 {spec.spirals.map((sp, i) => (
                   <path
                     key={i}
                     d={sp.d}
                     className="connector-base"
-                    stroke={spec.color}
-                    strokeWidth={isActive ? sp.width + 0.55 : sp.width}
-                    strokeOpacity={isActive ? Math.min(0.95, sp.opacity + 0.25) : sp.opacity}
+                    stroke={gradStroke}
+                    strokeWidth={isActive ? sp.width + 0.5 : sp.width}
+                    strokeOpacity={isActive ? Math.min(0.95, sp.opacity + 0.22) : sp.opacity}
                   />
                 ))}
-                {/* Strong primary connection strand */}
+                {/* Strong primary connection strand fading smoothly into the box outlines */}
                 <path
                   d={spec.d}
                   className="connector-base"
-                  stroke={spec.color}
+                  stroke={gradStroke}
                   strokeWidth={isActive ? spec.activeWidth : spec.baseWidth}
-                  strokeOpacity={isActive ? 0.98 : 0.78}
+                  strokeOpacity={isActive ? 1 : 0.84}
                 />
                 {isActive && !reducedMotion && (
                   <path
@@ -425,32 +454,14 @@ export function MindMapCanvas({
                     key={idx}
                     cx={bead.cx}
                     cy={bead.cy}
-                    r={isActive ? bead.r + 0.5 : bead.r}
+                    r={isActive ? bead.r + 0.45 : bead.r}
                     fill={bead.hollow ? '#F6F1E7' : spec.color}
-                    fillOpacity={bead.hollow ? 1 : isActive ? 0.96 : 0.8}
+                    fillOpacity={bead.hollow ? 1 : isActive ? 0.94 : 0.76}
                     stroke={spec.color}
-                    strokeWidth={bead.hollow ? 1.5 : 1.0}
-                    strokeOpacity={isActive ? 0.98 : 0.78}
+                    strokeWidth={bead.hollow ? 1.45 : 1.0}
+                    strokeOpacity={isActive ? 0.96 : 0.74}
                   />
                 ))}
-                <circle
-                  cx={spec.start[0]}
-                  cy={spec.start[1]}
-                  r={isActive ? 4.2 : 3.4}
-                  fill={spec.color}
-                  fillOpacity={isActive ? 0.98 : 0.82}
-                  stroke="#F6F1E7"
-                  strokeWidth="1.4"
-                />
-                <circle
-                  cx={spec.end[0]}
-                  cy={spec.end[1]}
-                  r={isActive ? 4.2 : 3.4}
-                  fill={spec.color}
-                  fillOpacity={isActive ? 0.98 : 0.82}
-                  stroke="#F6F1E7"
-                  strokeWidth="1.4"
-                />
               </g>
             );
           })}

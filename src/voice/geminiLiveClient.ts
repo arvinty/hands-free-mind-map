@@ -1,4 +1,11 @@
-import { GoogleGenAI, Modality, type LiveServerMessage, type Session } from '@google/genai';
+import {
+  EndSensitivity,
+  GoogleGenAI,
+  Modality,
+  StartSensitivity,
+  type LiveServerMessage,
+  type Session,
+} from '@google/genai';
 import {
   buildAnswerCurveballToolDeclaration,
   buildNavigateToToolDeclaration,
@@ -287,6 +294,18 @@ export class GeminiLiveClient {
       config: {
         // Keep spoken assistant output muted during presentation by never playing output audio.
         responseModalities: [Modality.AUDIO],
+        temperature: 0,
+        thinkingConfig: {
+          thinkingBudget: 0,
+        },
+        realtimeInputConfig: {
+          automaticActivityDetection: {
+            startOfSpeechSensitivity: StartSensitivity.START_SENSITIVITY_HIGH,
+            endOfSpeechSensitivity: EndSensitivity.END_SENSITIVITY_HIGH,
+            prefixPaddingMs: 60,
+            silenceDurationMs: 180,
+          },
+        },
         systemInstruction: {
           parts: [{ text: LIVE_SYSTEM_INSTRUCTION }],
         },

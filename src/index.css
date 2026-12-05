@@ -509,11 +509,11 @@ button:focus-visible,
 }
 
 .gallery-entry-btn {
-  margin-top: auto;
-  padding: 5px;
+  margin-top: 10px;
+  padding: 6px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   width: 100%;
   border-radius: 7px;
   border: 1px solid rgba(105, 87, 126, 0.28);
@@ -532,8 +532,8 @@ button:focus-visible,
 }
 
 .gallery-entry-thumb {
-  width: 82px;
-  height: 48px;
+  width: 96px;
+  height: 62px;
   border-radius: 4px;
   overflow: hidden;
   flex-shrink: 0;
@@ -577,6 +577,20 @@ button:focus-visible,
 .gallery-viewport--hidden {
   opacity: 0;
   pointer-events: none;
+}
+
+.world-transition-veil {
+  position: absolute;
+  inset: 0;
+  background: #0d141c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  z-index: 5;
+}
+
+.world-transition-veil--active {
+  opacity: 0.72;
 }
 
 .gallery-intro-banner {
@@ -637,6 +651,144 @@ button:focus-visible,
   font-size: 22px;
   font-weight: 500;
   color: var(--ink-primary);
+}
+
+/* Pop-out 3D Asset Description Label */
+@keyframes assetPopOut {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, -50%, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale(1);
+  }
+}
+
+.asset-popout-card {
+  position: absolute;
+  top: 46%;
+  right: 40px;
+  transform: translate3d(0, -50%, 0);
+  width: 320px;
+  max-width: calc(100vw - 48px);
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(251, 248, 242, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 58, 50, 0.16);
+  border-left: 4px solid var(--asset-accent, var(--ink-green));
+  box-shadow:
+    0 16px 38px rgba(23, 46, 39, 0.16),
+    0 2px 6px rgba(23, 46, 39, 0.08);
+  pointer-events: none;
+  animation: assetPopOut 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.asset-popout-card__pointer {
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 30px;
+  height: 2px;
+  background: var(--asset-accent, var(--ink-green));
+  opacity: 0.65;
+}
+
+.asset-popout-card__pointer::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--asset-accent, var(--ink-green));
+}
+
+.asset-popout-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.asset-popout-card__eyebrow {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--asset-accent, var(--muted-violet));
+}
+
+.asset-popout-card__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-green);
+  background: rgba(30, 58, 50, 0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.asset-popout-card__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #2f855a;
+}
+
+.asset-popout-card__title {
+  margin: 0 0 3px 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.asset-popout-card__category {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 9px;
+}
+
+.asset-popout-card__desc {
+  margin: 0 0 12px 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.asset-popout-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.asset-popout-card__clip-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--asset-accent, var(--ink-green));
+  color: #fbf8f2;
+}
+
+.asset-popout-card__spec-pill {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(30, 58, 50, 0.07);
+  color: var(--ink-secondary);
 }
 
 /* HUD & Controls */

@@ -664,7 +664,7 @@ export function MindMapCanvas({
           <span className="map-card__eyebrow">03 · 3D Showcase</span>
           <h2 className="map-card__title">As a Game Asset Designer</h2>
           <p className="map-card__body">
-            Easily navigate through your 3D assets.
+            Easily navigate through a complex 3D environment to display your new assets in action.
           </p>
 
           <button
